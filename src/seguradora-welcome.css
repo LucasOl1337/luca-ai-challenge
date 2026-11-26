@@ -1,0 +1,120 @@
+.seguradora-welcome {
+  --seguradora-ink: #edf4fc;
+  --seguradora-muted: #9caec2;
+  --seguradora-accent: var(--l-navy, #0a84ff);
+  --seguradora-accent-light: var(--l-gold-deep, #82c7ff);
+  --seguradora-line: rgba(130, 173, 219, 0.16);
+  --seguradora-gutter: 48px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  color: var(--seguradora-ink);
+  background: #080f19;
+  color-scheme: dark;
+}
+.seguradora-welcome :where(h1, h2, h3, p, figure) { margin: 0; }
+.seguradora-welcome button { font: inherit; cursor: pointer; }
+.seguradora-welcome :where(a, button):focus-visible { outline: 2px solid var(--seguradora-accent-light); outline-offset: 4px; }
+
+/* Uma única grade de duas colunas serve à copy, ao mapa e à faixa das missões. */
+.seguradora-welcome-inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(100%, 1440px);
+  min-height: 100%;
+  padding: 36px clamp(32px, 4.5vw, 72px) 40px;
+  margin: 0 auto;
+}
+.seguradora-welcome-brand { display: flex; align-items: center; min-height: 28px; }
+.seguradora-welcome-wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: 0.08em; }
+.seguradora-welcome-wordmark > svg { width: 22px; height: 22px; color: var(--seguradora-accent-light); stroke-width: 1.5; }
+.seguradora-welcome-wordmark > span { margin-left: 4px; padding-left: 14px; border-left: 1px solid var(--seguradora-line); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--seguradora-muted); }
+
+.seguradora-welcome-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  padding: 40px 0;
+}
+.seguradora-welcome-copy { padding-right: var(--seguradora-gutter); min-width: 0; container-type: inline-size; }
+.seguradora-welcome-eyebrow { display: flex; align-items: center; gap: 10px; color: var(--seguradora-accent-light); font-size: 12px; line-height: 1; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.seguradora-welcome-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+.seguradora-welcome-copy h1 { margin-top: 24px; font-size: clamp(36px, 4.2vw, 68px); line-height: 1.04; font-weight: 550; letter-spacing: -0.04em; }
+/* Cada linha do título tem ~17 caracteres; 11.4cqw mantém as duas linhas inteiras na largura real da coluna. */
+@supports (font-size: 1cqw) { .seguradora-welcome-copy h1 { font-size: clamp(34px, 11.4cqw, 68px); } }
+.seguradora-welcome-copy h1 > span { color: var(--seguradora-accent-light); }
+.seguradora-welcome-lead { max-width: 42ch; margin-top: 24px; color: var(--seguradora-muted); font-size: 16px; line-height: 1.7; text-wrap: pretty; }
+.seguradora-welcome-actions { margin-top: 36px; display: flex; align-items: center; gap: 16px; }
+.seguradora-welcome-proceed { display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 22px 0 24px; border: 1px solid #70b4ff50; border-radius: 8px; background: var(--seguradora-accent); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; box-shadow: inset 0 1px 0 #ffffff24, 0 8px 28px -12px var(--seguradora-accent); transition: background-color 160ms, border-color 160ms, transform 160ms; }
+.seguradora-welcome-proceed:hover { background: #2794ff; border-color: #a9d4ff; }
+.seguradora-welcome-proceed:active { transform: translateY(1px); }
+.seguradora-welcome-proceed > svg { transition: transform 160ms; }
+.seguradora-welcome-proceed:hover > svg { transform: translateX(3px); }
+
+.seguradora-brazil-map { position: relative; width: 100%; max-width: 560px; justify-self: end; min-width: 0; padding-left: var(--seguradora-gutter); }
+.seguradora-brazil-map::before { content: ''; position: absolute; inset: -10% -6% -10% 4%; background: radial-gradient(ellipse at 50% 50%, rgba(10, 132, 255, 0.13), transparent 62%); pointer-events: none; }
+.seguradora-brazil-map-svg { position: relative; display: block; width: 100%; height: auto; max-height: min(64vh, 580px); overflow: visible; }
+.seguradora-brazil-scan { animation: seguradora-scan 9s linear infinite; }
+.seguradora-brazil-signal { opacity: 0.35; animation: seguradora-signal 5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes seguradora-scan { from { transform: translateY(0); } to { transform: translateY(750px); } }
+@keyframes seguradora-signal { 0%, 100% { opacity: 0.15; } 40% { opacity: 0.65; } 70% { opacity: 0.15; } }
+
+.seguradora-welcome-objectives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--seguradora-line); padding-top: 28px; }
+.seguradora-welcome-objectives > article { padding-right: var(--seguradora-gutter); }
+.seguradora-welcome-objectives > article + article { border-left: 1px solid var(--seguradora-line); padding: 0 0 0 var(--seguradora-gutter); }
+.seguradora-welcome-objectives h2 { display: flex; align-items: center; gap: 10px; color: var(--seguradora-ink); font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; }
+.seguradora-welcome-objectives h2 > svg { flex: none; color: var(--seguradora-accent-light); }
+.seguradora-welcome-objectives p { max-width: 44ch; margin-top: 8px; color: var(--seguradora-muted); font-size: 14px; line-height: 1.6; text-wrap: pretty; }
+
+.seguradora-entry-dialog { width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--seguradora-line); border-radius: 14px; color: var(--seguradora-ink); background: #0b1522; box-shadow: 0 28px 100px #0009; }
+.seguradora-entry-dialog::backdrop { background: #02070dde; backdrop-filter: blur(8px); }
+.seguradora-entry-dialog[open] { animation: seguradora-entry-in 180ms ease-out; }
+.seguradora-entry-content { position: relative; padding: 36px; }
+.seguradora-entry-close { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--seguradora-muted); }
+.seguradora-entry-close:hover { background: #ffffff0b; color: white; }
+.seguradora-entry-content h2 { padding-right: 40px; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 550; }
+.seguradora-entry-content > p { margin-top: 8px; color: var(--seguradora-muted); font-size: 14px; line-height: 1.6; }
+.seguradora-entry-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.seguradora-entry-option { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--seguradora-line); border-radius: 10px; color: inherit; text-decoration: none; background: #102034; transition: border-color 160ms, background-color 160ms; }
+.seguradora-entry-option:hover { border-color: var(--seguradora-accent-light); background: #132941; }
+.seguradora-entry-option > svg { color: var(--seguradora-accent-light); }
+.seguradora-entry-option h3 { margin-top: 20px; font-size: 19px; font-weight: 550; letter-spacing: -0.02em; }
+.seguradora-entry-option p { flex: 1; margin-top: 8px; color: #a9bbcf; font-size: 13px; line-height: 1.6; }
+.seguradora-entry-option-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--seguradora-line); color: var(--seguradora-accent-light); font-size: 12px; }
+.seguradora-back-home { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 4px 0; color: var(--l-gold-deep); font-size: 11px; text-decoration: none; }
+.seguradora-back-home:hover { color: #deedff; }
+.seguradora-back-home:focus-visible { outline: 2px solid var(--l-gold-deep); outline-offset: 4px; }
+@keyframes seguradora-entry-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 1200px) {
+  .seguradora-welcome { --seguradora-gutter: 32px; }
+  .seguradora-welcome-inner { padding: 28px 32px 32px; }
+  .seguradora-welcome-stage { padding: 32px 0; }
+  .seguradora-welcome-lead { font-size: 15px; }
+  .seguradora-welcome-objectives h2 { font-size: 17px; }
+  .seguradora-welcome-objectives p { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .seguradora-welcome { --seguradora-gutter: 0px; }
+  .seguradora-welcome-inner { padding: 24px 24px 36px; }
+  .seguradora-welcome-stage { grid-template-columns: 1fr; row-gap: 40px; padding: 36px 0 40px; }
+  .seguradora-welcome-copy { padding: 0; }
+  .seguradora-welcome-copy h1 { font-size: clamp(34px, 10.2cqw, 52px); margin-top: 20px; }
+  .seguradora-welcome-lead { margin-top: 20px; font-size: 15px; }
+  .seguradora-welcome-actions { margin-top: 28px; }
+  .seguradora-brazil-map { max-width: 400px; justify-self: center; padding: 0; }
+  .seguradora-brazil-map-svg { max-height: none; }
+  .seguradora-welcome-objectives { grid-template-columns: 1fr; padding-top: 24px; }
+  .seguradora-welcome-objectives > article { padding: 0; }
+  .seguradora-welcome-objectives > article + article { border-left: 0; border-top: 1px solid var(--seguradora-line); margin-top: 24px; padding: 24px 0 0; }
+  .seguradora-entry-content { padding: 28px 20px 20px; }
+  .seguradora-entry-options { grid-template-columns: 1fr; margin-top: 24px; }
+  .seguradora-entry-option { padding: 20px; }
+  .seguradora-entry-option h3 { margin-top: 16px; }
+  .seguradora-entry-option-bottom { margin-top: 18px; padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seguradora-welcome *, .seguradora-welcome *::before, .seguradora-welcome *::after { animation: none !important; transition: none !important; }
+  .seguradora-brazil-scan { display: none; }
+}

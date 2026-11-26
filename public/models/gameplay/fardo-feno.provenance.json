@@ -1,0 +1,51 @@
+{
+  "asset": "fardo-feno.glb",
+  "generatedBy": "Tripo Studio (studio.tripo3d.ai), texto -> 3D com textura PBR detalhada, pela conta do dono",
+  "createdAt": "2026-10-21",
+  "tripoProject": "fcc7384e-d85b-439d-b464-a082e76e3b4f",
+  "tripoUrl": "https://studio.tripo3d.ai/workspace/generate/fcc7384e-d85b-439d-b464-a082e76e3b4f",
+  "prompt": "Round hay bale lying on its side, tightly rolled dry golden straw with visible spiral layers on the flat faces and loose strands on the surface, wrapped with a few thin net twine lines, realistic PBR game prop, no ground, no base",
+  "tripoExport": {
+    "faces": 12000,
+    "textureResolution": 2048,
+    "format": "glb",
+    "sourceSha256": "9c1f935f56dcaba4bc9af59879c78f2693cbbfaaf967754991277a00ca1ae06b",
+    "sourceBytes": 3673704,
+    "sourceTriangles": 10676
+  },
+  "packaging": {
+    "tool": "Blender 5.2.0 LTS, scripts/gameplay/package-tripo-props.py",
+    "decimate": {
+      "type": "COLLAPSE",
+      "ratio": 0.8898,
+      "delimit": [
+        "SEAM",
+        "UV"
+      ]
+    },
+    "atlas": 1024,
+    "jpegQuality": 82
+  },
+  "triangles": 9500,
+  "boundsM": {
+    "min": [
+      -0.44882211089134216,
+      0,
+      -0.4917908310890198
+    ],
+    "max": [
+      0.44882211089134216,
+      0.87841796875,
+      0.4917908310890198
+    ]
+  },
+  "axes": {
+    "up": "+Y",
+    "front": "+Z (encaixe e escala no carregador da cabine)"
+  },
+  "externalManifest": "fardo-feno.textures.json",
+  "license": "GAMEPLAY-ASSET-LICENSE.txt",
+  "reproducibleCommand": "blender -b --factory-startup --python scripts/gameplay/package-tripo-props.py -- .seguradora-preview/gv2/tripo public/models/gameplay",
+  "sha256": "cddc733be0f24d478de4919738c743e33b59b2ddeb79c93dd2041eea1ef06b8e",
+  "bytes": 806184
+}

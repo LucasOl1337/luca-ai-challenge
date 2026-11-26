@@ -1,0 +1,39 @@
+Rural scenery assets from Poly Haven — CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+HDRIs:
+Kloppenheim 06 — Greg Zaal
+https://polyhaven.com/a/kloppenheim_06
+Farmland Overcast
+https://polyhaven.com/a/farmland_overcast
+Kloofendal 48d Partly Cloudy (Pure Sky) — Greg Zaal / Jarod Guest
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+PBR textures (original albedo, OpenGL normal, packed AO/roughness/metalness):
+Asphalt 02 — https://polyhaven.com/a/asphalt_02
+Dirt Aerial 02 — https://polyhaven.com/a/dirt_aerial_02
+Leafy Grass — https://polyhaven.com/a/leafy_grass
+Downloaded originals and checksums are recorded in sources.json.
+
+Vegetation:
+Tree Small 02 — Rico Cilliers — https://polyhaven.com/a/tree_small_02
+The three transparent tree-*.png billboards were rendered locally by LUCA-AI
+from the CC0 glTF model using its bark, branch, leaf and leaf-alpha textures.
+They are not the website's copyrighted preview renders.
+Adaptations: three camera angles, lighting and reduced-resolution rasterization
+for instanced roadside vegetation.
+
+Detail upgrade, 2026-09-11:
+Asphalt 02, Dirt Aerial 02 and Leafy Grass: 4096px PBR channels.
+The `asphalt-*-2k.jpg` and `dirt-*-2k.jpg` runtime variants are local,
+downsampled derivatives of those same CC0 originals; the 4K files remain the
+archival source in this repository.
+Rough Wood (2K) — https://polyhaven.com/a/rough_wood
+Jacaranda Tree — https://polyhaven.com/a/jacaranda_tree
+Shrub 02 — https://polyhaven.com/a/shrub_02
+Bermuda Grass 01 — https://polyhaven.com/a/grass_bermuda_01
+tree-3.png, tree-4.png and grass-tuft.png: transparent views rendered locally
+from these CC0 models, using their original opacity maps.
+The `generated-*-billboard.webp` files are local, reduced WebP derivatives of
+the corresponding generated `*-source.png` files for distant LOD rendering.

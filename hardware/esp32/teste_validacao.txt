@@ -1,0 +1,8 @@
+normal -> NORMAL | completa=sim | buzzer=desligado
+obstaculo -> OBSTACULO | completa=sim | buzzer=ligado
+inclinacao -> INCLINACAO | completa=sim | buzzer=ligado
+dois riscos -> CRITICO | completa=sim | buzzer=ligado
+sem eco -> LEITURA_INCOMPLETA | completa=nao | buzzer=desligado
+clima invalido -> LEITURA_INCOMPLETA | completa=nao | buzzer=desligado
+falha IMU com obstaculo -> OBSTACULO | completa=nao | buzzer=ligado
+distancia abaixo do minimo -> LEITURA_INCOMPLETA | completa=nao | buzzer=desligado

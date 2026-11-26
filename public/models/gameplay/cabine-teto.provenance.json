@@ -1,0 +1,52 @@
+{
+  "asset": "cabine-teto.glb",
+  "generatedBy": "Tripo Studio (studio.tripo3d.ai), texto -> 3D com textura PBR detalhada, pela conta do dono",
+  "createdAt": "2026-10-21",
+  "tripoProject": "f9c8aa93-c59f-4092-b2f6-fea60d95c636",
+  "tripoUrl": "https://studio.tripo3d.ai/workspace/generate/f9c8aa93-c59f-4092-b2f6-fea60d95c636",
+  "prompt": "Tractor cab roof headliner panel seen from below: a flat rectangular moulded light grey textured plastic ceiling panel with a raised central overhead console holding a car radio, two round speaker grilles, four round adjustable air vents and a rectangular dome light, quilted padded edges, realistic PBR game prop, no logos, n… (texto completo no projeto do Studio)",
+  "tripoExport": {
+    "faces": 15000,
+    "textureResolution": 2048,
+    "format": "glb",
+    "sourceSha256": "023371b11d8bca675d28ac478aeb135b0aed42c1e8361ca212193dad7f1378d4",
+    "sourceBytes": 2391136,
+    "sourceTriangles": 19215
+  },
+  "packaging": {
+    "tool": "Blender 5.2.0 LTS, scripts/gameplay/package-tripo-props.py",
+    "decimate": {
+      "type": "COLLAPSE",
+      "ratio": 1.0,
+      "delimit": [
+        "SEAM",
+        "UV"
+      ]
+    },
+    "atlas": 1024,
+    "jpegQuality": 82,
+    "hiddenFacesRemoved": 15877
+  },
+  "triangles": 3338,
+  "boundsM": {
+    "min": [
+      -0.3556061089038849,
+      0.03521728515625,
+      -0.08229067176580429
+    ],
+    "max": [
+      0.3537750542163849,
+      0.948211669921875,
+      0.07524875551462173
+    ]
+  },
+  "axes": {
+    "up": "+Y",
+    "front": "+Z (encaixe e escala no carregador da cabine)"
+  },
+  "externalManifest": "cabine-teto.textures.json",
+  "license": "GAMEPLAY-ASSET-LICENSE.txt",
+  "reproducibleCommand": "blender -b --factory-startup --python scripts/gameplay/package-tripo-props.py -- /tmp/claude-1000/-home-lol/615fe476-18f9-471f-a01f-b6c14a5c07e1/scratchpad/mundo/tripo/origem public/models/gameplay",
+  "sha256": "d921494e800890568c3772723004e80a64f4d06f34ca0e3f5edc47275d0942d1",
+  "bytes": 380584
+}

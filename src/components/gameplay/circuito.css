@@ -1,0 +1,83 @@
+.circuito-hud { position:absolute; inset:0; pointer-events:none; color:#faf8eb; font:14px/1.45 system-ui,sans-serif; z-index:5; }
+.circuito-hud button,.circuito-hud input,.circuito-hud summary { pointer-events:auto; }
+.circuito-estado { position:absolute; left:18px; top:14px; display:flex; gap:16px; align-items:center; padding:7px 12px; border-radius:9px; background:#142018d9; font-size:12px; }
+.circuito-estado b { font-size:17px; }
+.circuito-menu-botao { position:absolute; top:14px; right:18px; background:#142018db; color:#fff; border:1px solid #b8c2ad66; border-radius:8px; padding:9px 12px; }
+.circuito-avisos { position:absolute; top:65px; left:18px; max-width:290px; }
+.circuito-avisos p { margin:5px 0; border-left:3px solid #efd17c; background:#172119dc; padding:5px 10px; font-size:12px; }
+.circuito-avisos [data-gravidade=critico] { border-color:#ff9478; }
+.circuito-dialogo { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:min(620px,90%); max-height:88%; overflow:auto; padding:26px; border-radius:15px; border:1px solid #a3b99a66; background:#111e18f5; box-shadow:0 20px 80px #000a; pointer-events:auto; }
+.circuito-dialogo h2 { margin:0 0 12px; font-size:26px; }
+.circuito-dialogo p { margin:12px 0; }
+.circuito-dialogo button,.circuito-chat button { border:1px solid #adc6a7; border-radius:7px; padding:10px 14px; background:#d8edc0; color:#14231b; margin:10px 10px 0 0; font-weight:650; cursor:pointer; }
+.circuito-dialogo small { overflow-wrap:anywhere; }
+.circuito-touch { display:none; position:absolute; bottom:16px; left:20px; right:20px; justify-content:space-between; }
+.circuito-touch button { min-width:60px; min-height:48px; background:#172119b8; color:white; border:1px solid #d9e2c8aa; border-radius:10px; touch-action:none; }
+@media (pointer:coarse) { .circuito-touch { display:flex; } }
+/* Fora do HUD da corrida (vive entre corridas): mesmo lugar e camada de antes, sem pegar o arraste do olhar. */
+.circuito-webcam { pointer-events:none; }
+.circuito-webcam .gameplay-webcam { top:64px; left:18px; right:auto; width:140px; }
+.circuito-webcam .gameplay-webcam[hidden] { display:none; }
+.circuito-webcam[data-config-aberta=true] { visibility:hidden; }
+.circuito-chat { position:absolute; inset:0; overflow:auto; background:#101a17; color:#e9efe4; padding:32px max(24px,calc((100vw - 1050px)/2)); font:16px/1.6 system-ui,sans-serif; user-select:text; }
+.circuito-chat header { border-bottom:1px solid #526050; padding-bottom:20px; }
+.circuito-chat h1 { font-size:32px; margin:8px 0; }
+.circuito-chat a { color:#d8edc0; margin-left:16px; }
+.circuito-chat textarea { scroll-margin-top:24px; }
+.circuito-relatorio,.circuito-turno { background:#1b2922; border:1px solid #455545; border-radius:12px; padding:22px; margin:24px 0; }
+.circuito-chat pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; }
+.circuito-chat dl { display:grid; grid-template-columns:1fr 1fr; }
+.circuito-chat dd { margin:0; font-weight:700; }
+.circuito-chat form { display:grid; gap:10px; margin:28px 0; }
+.circuito-chat textarea { min-height:100px; color:#edf2e6; background:#111d16; border:1px solid #8ea28b; border-radius:7px; padding:12px; }
+.circuito-chat button:disabled { opacity:.6; cursor:wait; }
+@media(max-height:800px) { .circuito-dialogo { padding:18px; font-size:13px; } .circuito-dialogo h2 { font-size:22px; } }
+
+.circuito-sensores { position:absolute; left:18px; bottom:20px; width:250px; padding:12px; border-radius:12px; background:#111e18ec; border:1px solid #a9be9b66; }
+.circuito-sensores>small { font-size:10px; letter-spacing:.1em; color:#c3d5bb; }
+.circuito-sensores>div { display:grid; grid-template-columns:1fr auto; padding:9px 0; border-bottom:1px solid #b5cbaa33; }
+.circuito-sensores span { font-size:13px; font-weight:650; }
+.circuito-sensores strong { font-size:17px; }
+.circuito-sensores div small { grid-column:1/-1; font-size:12px; color:#c4d5be; }
+.circuito-sensores [data-nivel=atencao] { color:#ffe092; }
+.circuito-sensores [data-nivel=critico] { color:#ffad9b; border-left:3px solid #fb806c; padding-left:7px; }
+.circuito-hud .gameplay-mapa { right:18px; bottom:auto; top:65px; width:200px; color:#dce6d5; }
+.circuito-hud .gameplay-mapa small { font-size:10px; line-height:1.5; }
+@media(max-width:600px) {
+  .circuito-estado { left:10px; right:10px; top:10px; gap:12px; }
+  .circuito-menu-botao { top:60px; left:10px; right:auto; }
+  .gameplay-com-cabine .circuito-hud .gameplay-mapa { top:60px; right:10px; width:110px; transform:none; margin:0; }
+  .circuito-avisos { top:230px; left:10px; max-width:240px; }
+  .circuito-webcam .gameplay-webcam { top:110px; left:10px; width:120px; }
+}
+.gameplay-mapa-rota { fill:none; stroke:#e5f4ab; stroke-width:1.1; stroke-dasharray:2 2; }
+.gameplay-mapa-fardo { fill:#ff7967; stroke:#ffd2c1; stroke-width:.6; }
+@media(max-height:800px) { .circuito-sensores { bottom:12px; padding:9px; width:250px; } .circuito-sensores>div { padding:6px 0; } .circuito-hud .gameplay-mapa { width:170px; } }
+/* Pausa/resultado abertos: a pílula da vista sai; no celular o diálogo fica acima do cartão compacto da Coruja. */
+.gameplay-kiosk:has(.circuito-dialogo) .gameplay-vista { display:none; }
+@media(max-width:650px) {
+  .circuito-dialogo { top:64px; transform:translateX(-50%); max-height:calc(100% - 64px - 150px); padding:18px; }
+  .circuito-dialogo h2 { font-size:22px; }
+  .circuito-hud:has(.circuito-dialogo) :is(.circuito-sensores,.gameplay-mapa,.circuito-menu-botao,.circuito-avisos) { visibility:hidden; }
+}
+.circuito-dialogo button kbd { margin-left:6px; padding:1px 6px; border:1px solid #5d7a5b; border-radius:4px; font:inherit; font-size:.9em; }
+.circuito-dialogo label { display:block; margin:10px 0; }
+.circuito-dialogo details p { font-size:13px; color:#cfdcc8; }
+.circuito-dialogo details ul { margin:6px 0 0; padding-left:18px; font-size:13px; line-height:1.45; color:#cfdcc8; }
+/* Dica de partida: só enquanto o motor está em `pronto`; some no primeiro R2. */
+.circuito-partida { position:absolute; left:50%; top:22%; transform:translateX(-50%); margin:0; padding:10px 18px; border-radius:12px; background:#111e18e6; border:1px solid #a9be9b66; font-size:18px; font-weight:650; white-space:nowrap; }
+.circuito-partida kbd { display:inline-block; margin-right:6px; padding:2px 10px; border:1px solid #a4e9cf; border-bottom-width:3px; border-radius:6px; color:#a4e9cf; font:inherit; }
+@media(max-width:650px) { .circuito-partida { top:auto; bottom:44%; font-size:14px; white-space:normal; width:min(320px,86%); text-align:center; } }
+/* Coruja compacta fica no canto inferior direito: o fim do chat rola para fora dela. */
+.circuito-chat { padding-bottom: 180px; }
+/* Batida (Lupa D4): o resultado da colisão espera o tranco da máquina (0,45 s) para não cobrir o baque. */
+.circuito-resultado[data-motivo='colisao'] { animation:circuito-resultado-apos-baque .25s ease-out .45s both; }
+@keyframes circuito-resultado-apos-baque { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .circuito-resultado[data-motivo='colisao'] { animation:none; } }
+/* Fila da bancada (EnviarBancada): botão e posição no resultado do circuito e do percurso. */
+.gameplay-enviar-bancada { display:inline-flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.gameplay-enviar-bancada p { margin:4px 0 0; font-size:14px; line-height:1.35; color:#dfeadb; max-width:34em; }
+.gameplay-enviar-bancada p[role='alert'] { color:#ffb4a4; }
+.gameplay-enviar-bancada button[data-acao='enviar-bancada'] { background:#1d3b2c; color:#edf3ed; border-color:#7fc795; }
+.gameplay-enviar-bancada button:disabled { opacity:.7; cursor:default; }
+.gameplay-percurso-acoes .gameplay-enviar-bancada { align-items:center; text-align:center; }

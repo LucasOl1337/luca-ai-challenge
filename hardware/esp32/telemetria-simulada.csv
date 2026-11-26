@@ -1,0 +1,4 @@
+timestamp_brasilia,origem,equipamento,operacao,roll,pitch,distancia,temperatura,umidade,riscoInclinacao,riscoColisao,leituraCompleta,classificacao
+2026-11-21T18:05:30.204791-03:00,simulacao,TRATOR_001,CAMPO,2,3,180,24,55,False,False,True,NORMAL
+2026-11-21T18:05:30.205535-03:00,simulacao,TRATOR_001,CAMPO,2,3,45,24,55,False,True,True,OBSTACULO
+2026-11-21T18:05:30.205897-03:00,simulacao,TRATOR_001,CAMPO,2,3,,24,55,False,False,False,LEITURA_INCOMPLETA

@@ -1,0 +1,90 @@
+Generated rural truck — generated-rural-truck.glb
+Created locally for LUCA-AI, 2026-09-11.
+Source image: generated-rural-truck-source.png, selected from three variations
+created with cx/gpt-5.5-image through the local 9Router API.
+Geometry and PBR textures: Tencent Hunyuan3D-2.1, local CUDA inference.
+https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1
+This is generated output, not a redistributed ML model or model weights.
+No Tesla/CC-BY attribution applies to this generated truck.
+Generation remains subject to the Hunyuan3D-2.1 Community License terms,
+including its geographic restrictions; the tool license is preserved in
+HUNYUAN-COMMUNITY-LICENSE.txt. The generated output is not labelled CC0.
+
+Adaptations: quadric mesh reduction to 160,000 triangles, embedded generated
+albedo and metallic/roughness maps, physically bounded specular response,
+convex-hull support vertices for ground contact, calibrated scale/orientation,
+and ESP32/chassis mount. Runtime spatial separation preserves the original
+wheel UVs while enabling rotation and persistent tyre damage.
+The opposite side and fine mechanical details are inferred from one image;
+this is an experimental reconstruction, not an exact Scania/Volvo CAD model.
+Exact parameters and source hashes: generated-rural-truck.provenance.json.
+
+Immediate fallback (displayed attribution only while this asset is active):
+Tesla Semi © 2018 Oleksii Rozumnyi · CC BY 4.0 · sketchfab.com/3d-models/tesla-semi-39ffc7c746184e0c9ebd5bbcd0b405dd · adaptado com sensor
+
+Original model: Tesla Semi by Oleksii Rozumnyi (also credited as Aleksei Rozumnyi).
+https://sketchfab.com/3d-models/tesla-semi-39ffc7c746184e0c9ebd5bbcd0b405dd
+License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Distributed GLB source:
+https://raw.githubusercontent.com/pakagronglb/tesla-3d-showcase/main/public/models/semi_scene.glb
+Source project credits:
+https://github.com/pakagronglb/tesla-3d-showcase/blob/main/README.md
+
+Additional meshes in the distributed GLB (display props are excluded at runtime):
+Cargo Train Container by Quaternius: https://poly.pizza/m/AILdezfcv1
+Tires by Quaternius: https://poly.pizza/m/mmq7GmG1AK
+Cone by J-Toastie (CC BY): https://poly.pizza/m/WoXpAJT0oD
+Concrete Barrier by J-Toastie (CC BY): https://poly.pizza/m/5Cg2oW7EFn
+
+LUCA-AI adaptations: removed display planes, barriers and cones; aligned and
+shortened the trailer; replaced the train bogies with detailed rear tandem tyres/rims;
+normalized wheel pivots and the calibrated vehicle envelope; adjusted material
+response, added container weathering and attached the ESP32 sensor. Original tire and light textures retained.
+
+Tesla geometry was expanded offline using the Draco decoder from Three.js
+(Apache License 2.0), so loading no longer requires blob workers or runtime WASM:
+https://github.com/google/draco/blob/master/LICENSE
+
+Generated Nelore — generated-nelore.glb
+Created locally for LUCA-AI, 2026-09-11. Source image generated with
+cx/gpt-5.5-image through local 9Router; shape and PBR generated locally with
+Tencent Hunyuan3D-2.1. Same tool license terms preserved above.
+Adaptations: mesh reduced to 65,000 triangles; nonmetallic hide; calibrated
+animal size and procedural leg/tail movement. Not an anatomically rigged scan.
+Source image and full parameters: generated-nelore.provenance.json.
+
+External texture copies (Chrome compatibility):
+The *.textures.json manifests bind byte-identical JPEG/PNG copies extracted
+from each GLB to their original glTF image indices. TextureLoader loads those
+files through HTMLImageElement after parsing, with glTF UV orientation and
+sRGB only for color/emissive maps. Original asset credits and terms also apply
+to the extracted Tesla images; extraction does not change their license.
+
+Generated trees — generated-jacaranda.glb, generated-eucalyptus.glb,
+and generated-cerrado.glb (ipê/cerrado reference).
+Created locally for LUCA-AI, 2026-09-11. Botanical source images generated
+with cx/gpt-image-2 through local 9Router; shape and PBR textures generated
+with Tencent Hunyuan3D-2.1 under the same preserved tool license above.
+Each mesh is reduced to 18,000 triangles before texture baking. Source
+images, generation parameters, limits and hashes accompany each GLB as
+*.provenance.json. Textures also ship separately through *.textures.json.
+Roadside instances share the real mesh and atlas; image impostors are used
+only beyond 65 metres. Fine foliage and unseen surfaces are inferred from
+one reference image, rather than an individually modelled botanical scan.
+
+CSP compatibility: glTF parsing constructs temporary texture slots instead of
+fetching embedded blob URLs (blocked by production connect-src). External
+maps replace those slots before the asset is attached. No CSP relaxation is
+needed. Tesla geometry expansion preserves the decoded data and original
+embedded image bytes; source/result hashes: tesla-semi.provenance.json.
+
+Astra SEGURADORA truck — astra-seguradora-truck.glb
+Created locally for LUCA-AI, 2026-09-15/16.
+Modeled in Blender 5.2 from image-generation references (Grok Imagine)
+via scripts/seguradora/build-astra-truck.py. This is original generated output,
+not a redistributed third-party truck library. It is a visual skin only:
+the existing modular rig keeps wheel pivots, ground support and the ESP32
+aperture. Source notes: ASTRA.md.

@@ -1,0 +1,53 @@
+{
+  "asset": "generated-agri-tractor.glb",
+  "generatedBy": "LUCA-AI",
+  "createdAt": "2026-09-25",
+  "method": "Procedural Blender modeling from dimensioned primitives and custom meshes",
+  "generator": "scripts/seguradora/build-agri-tractor.py",
+  "blenderVersion": "5.2.0 LTS",
+  "sourceImage": "generated-agri-tractor-source.png",
+  "sourceImageRole": "Visual proportion and equipment-detail reference only; no geometry or texture was reconstructed from it",
+  "sourceImageSha256": "7f6033821b1dfdd696118da61798f8c5aff21845116897c8ea80c8a47baf96c5",
+  "authorship": "Original unbranded procedural geometry authored for LUCA-AI",
+  "dimensionsM": {
+    "length": 5.65,
+    "width": 2.7202,
+    "height": 3.0237
+  },
+  "axes": {
+    "forward": "+X",
+    "up": "+Y",
+    "lateral": "+Z"
+  },
+  "geometry": {
+    "triangles": 61852,
+    "materials": 2,
+    "parts": [
+      "long hood and grille",
+      "enclosed glazed cab and interior",
+      "front and rear wheel assemblies",
+      "mirrored chevron tire lugs",
+      "wheel arches",
+      "vertical exhaust",
+      "headlights, work lights and beacon",
+      "front ballast plates",
+      "steps and handrails",
+      "rear three-point hitch, PTO and hydraulic cylinders",
+      "engine block, sump, fuel tank and pivoting front axle",
+      "CavityAO and height-based dry-earth vertex colour"
+    ]
+  },
+  "triangles": 61852,
+  "materials": "Two consolidated PBR material families with CavityAO/colour per vertex; no image textures and no manufacturer marks",
+  "externalManifest": "generated-agri-tractor.textures.json",
+  "reproducibleCommand": "blender -b --factory-startup --python scripts/seguradora/build-agri-tractor.py",
+  "license": "SEGURADORA-AGRI-ASSET-LICENSE.txt",
+  "limitations": [
+    "The model is a visual simulator asset, not a manufacturer-accurate CAD assembly",
+    "Hydraulic hoses are simplified to keep the runtime draw and triangle budget predictable",
+    "Cab glazing is opaque tinted glass so body surfaces can share one runtime draw",
+    "Dust and crevice occlusion are baked into the CavityAO vertex colour channel rather than an image atlas"
+  ],
+  "sha256": "7a0316361b755e70bbb7b747d1ad95fd02bae76d4e727142a40cc8298ca6475e",
+  "bytes": 3631796
+}

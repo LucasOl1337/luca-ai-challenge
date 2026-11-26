@@ -1,0 +1,5 @@
+normal: HTTP 201
+obstáculo: HTTP 201
+sem eco: HTTP 201
+medida incoerente: HTTP 422
+CSV: 3 linhas marcadas como simulação; falha de eco preservada como campo vazio.

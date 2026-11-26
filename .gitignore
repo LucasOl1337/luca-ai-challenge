@@ -1,0 +1,57 @@
+node_modules/
+dist/
+site/dist/
+site/node_modules/
+site/test-results/
+*.log
+site/*.log
+qa-*.png
+prod-*.png
+luca-mission-runtime-after-fix.png
+.env
+.env.*
+!.env.example
+.luca/
+.codegraph/
+.codex-automation/
+.codex-qa/
+.playwright-cli/
+.playwright-mcp/
+.wrangler/
+.wrangler-dry-run/
+output/
+test-results/
+tmp-shots/
+.chrome-dom-tools.html
+*.cpuprofile
+config.local.json
+*.pem
+*.key
+credentials.json
+heartbeat-report.json
+
+tmp-live-ui/
+
+# Runtime local de captura (pode conter estado de sessao e snapshots efemeros).
+.codex-tmp/
+.grok-fable/
+
+
+# Dream Loop working files (targets, live screenshots, judge artifacts).
+.dream-loop/
+
+# Local SEGURADORA workshop builds and review evidence
+.seguradora-preview*/
+.sensor-preview*/
+.seguradora-agri-preview/
+delivery/
+
+# Local GIS data: Fairfax County restricts redistribution.
+public/datasets/frying-pan-farm/mapa.geojson
+public/datasets/frying-pan-farm/source-*.geojson
+public/datasets/frying-pan-farm/source-elevation-metadata.xml
+public/datasets/frying-pan-farm/terrain-2022-5m.json
+public/datasets/frying-pan-farm/dtm-2022-5m.tif
+public/datasets/frying-pan-farm/elevation-validation.json
+docs/audit/farm/
+.tmp-release/

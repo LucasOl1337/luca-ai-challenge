@@ -1,0 +1,2878 @@
+/* SEGURADORA: tema agrícola limpo. Fundo de lavoura, grade de casos, launch sem scroll. */
+
+.seguradora-page {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: var(--l-text);
+  background: #07100c;
+}
+
+.seguradora-page-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 12, 9, 0.82) 0%, rgba(6, 14, 10, 0.88) 42%, rgba(5, 10, 8, 0.94) 100%),
+    linear-gradient(110deg, rgba(18, 42, 28, 0.45) 0%, transparent 55%),
+    var(--seguradora-bg-image) center 42% / cover no-repeat;
+  pointer-events: none;
+}
+
+.seguradora-page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 10%, rgba(201, 162, 39, 0.12), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(46, 125, 70, 0.14), transparent 50%);
+  pointer-events: none;
+}
+
+.seguradora-page-scroll {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 28px 40px;
+}
+
+.seguradora-page-inner {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+}
+
+.seguradora-page :where(h1, h2, h3, p, ul, figure) { margin: 0; }
+.seguradora-page :where(button) { border: 0; font: inherit; cursor: pointer; }
+.seguradora-page :where(h1, h2) { text-wrap: balance; }
+
+/* Header */
+.seguradora-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 22px;
+}
+
+.seguradora-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.16);
+  color: #e8c96a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.22);
+}
+
+.seguradora-title {
+  font-size: clamp(1.75rem, 2.4vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.seguradora-lead {
+  max-width: 54ch;
+  margin-top: 8px;
+  color: rgba(230, 240, 232, 0.72);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.seguradora-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seguradora-metric {
+  min-width: 76px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(8, 16, 12, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.seguradora-metric strong {
+  display: block;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.seguradora-metric span {
+  display: block;
+  margin-top: 3px;
+  color: rgba(210, 230, 215, 0.5);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Modos SEGURADORA */
+.seguradora-view-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 4px;
+  border-radius: 18px;
+  background: rgba(8, 16, 12, 0.78);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.seguradora-view-switch button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(220, 235, 225, 0.58);
+  text-align: left;
+  transition-property: background-color, color, box-shadow, transform;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.seguradora-view-switch button:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.seguradora-view-switch button[aria-pressed='true'] {
+  color: #f0d78a;
+  background: rgba(201, 162, 39, 0.18);
+  box-shadow: 0 0 0 1px rgba(232, 201, 106, 0.28);
+}
+
+.seguradora-view-switch button:active,
+.seguradora-telemetry-empty button:active,
+.seguradora-telemetry-connection button:active {
+  transform: scale(0.96);
+}
+
+.seguradora-view-switch button:focus-visible,
+.seguradora-telemetry button:focus-visible,
+.seguradora-telemetry select:focus-visible {
+  outline: 2px solid #e8c96a;
+  outline-offset: 2px;
+}
+
+.seguradora-view-switch svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  stroke-width: 2;
+}
+
+.seguradora-view-switch span,
+.seguradora-view-switch strong,
+.seguradora-view-switch small {
+  display: block;
+}
+
+.seguradora-view-switch strong {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.seguradora-view-switch small {
+  margin-top: 2px;
+  color: rgba(210, 230, 215, 0.46);
+  font-size: 10.5px;
+}
+
+/* Veículo em uso no simulador: fica acima da origem pra caber na primeira tela do celular. */
+.seguradora-vehicle-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 14px;
+  background: rgba(7, 14, 11, 0.84);
+  box-shadow: 0 0 0 1px rgba(232, 201, 106, 0.22);
+  backdrop-filter: blur(14px);
+  color: rgba(240, 247, 242, 0.86);
+}
+
+.seguradora-vehicle-bar > svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #e8c96a;
+}
+
+.seguradora-vehicle-bar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.seguradora-vehicle-bar label > span {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(210, 230, 215, 0.6);
+}
+
+.seguradora-vehicle-bar select {
+  min-width: 0;
+  max-width: 260px;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3da8e;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.28);
+}
+
+.seguradora-vehicle-bar select option {
+  background: #0b1510;
+  color: #f0f7f2;
+}
+
+.seguradora-vehicle-bar small {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: rgba(210, 230, 215, 0.55);
+  font-size: 11px;
+}
+
+.seguradora-vehicle-bar button,
+.seguradora-vehicles button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(240, 247, 242, 0.86);
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.1);
+}
+
+.seguradora-vehicle-bar button:hover,
+.seguradora-vehicles button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.seguradora-vehicle-bar :focus-visible,
+.seguradora-vehicles :focus-visible {
+  outline: 2px solid #e8c96a;
+  outline-offset: 2px;
+}
+
+/* Cadastro de veículos */
+.seguradora-vehicles {
+  margin-bottom: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(7, 14, 11, 0.86);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1);
+  backdrop-filter: blur(14px);
+  color: rgba(240, 247, 242, 0.9);
+}
+
+.seguradora-vehicles button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seguradora-vehicles-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.seguradora-vehicles-head h2 {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.seguradora-vehicles-head p {
+  margin-top: 3px;
+  color: rgba(210, 230, 215, 0.6);
+  font-size: 12.5px;
+}
+
+.seguradora-vehicles .seguradora-vehicles-add,
+.seguradora-vehicles-form button[type='submit'] {
+  background: rgba(201, 162, 39, 0.2);
+  color: #f3da8e;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.32);
+}
+
+.seguradora-vehicles-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.seguradora-vehicles-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+
+.seguradora-vehicles-list > li[data-active] {
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.42);
+}
+
+.seguradora-vehicles-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.seguradora-vehicles-card-title svg {
+  width: 20px;
+  height: 20px;
+  color: #e8c96a;
+}
+
+.seguradora-vehicles-card-title strong {
+  font-size: 14px;
+}
+
+.seguradora-vehicles-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(210, 230, 215, 0.72);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.seguradora-vehicles-badge[data-tone='active'] {
+  background: rgba(201, 162, 39, 0.2);
+  color: #f3da8e;
+}
+
+.seguradora-vehicles-list dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.seguradora-vehicles-list dt {
+  color: rgba(210, 230, 215, 0.5);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seguradora-vehicles-list dd {
+  margin-top: 1px;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.seguradora-vehicles-list dd[data-empty] {
+  color: rgba(210, 230, 215, 0.5);
+  font-style: italic;
+}
+
+.seguradora-vehicles-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seguradora-vehicles-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(242, 122, 107, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(242, 122, 107, 0.32);
+}
+
+.seguradora-vehicles-confirm > p {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.seguradora-vehicles-confirm .seguradora-vehicles-error {
+  margin-bottom: 0;
+}
+
+.seguradora-vehicles button[data-tone='danger'] {
+  background: rgba(242, 122, 107, 0.16);
+  color: #f6a196;
+  box-shadow: inset 0 0 0 1px rgba(242, 122, 107, 0.4);
+}
+
+.seguradora-vehicles-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.22);
+}
+
+.seguradora-vehicles-form > header,
+.seguradora-vehicles-form > .seguradora-vehicles-error,
+.seguradora-vehicles-form > .seguradora-vehicles-actions {
+  grid-column: 1 / -1;
+}
+
+.seguradora-vehicles-form > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.seguradora-vehicles-form h3 {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.seguradora-vehicles-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.seguradora-vehicles-form label > span {
+  color: rgba(210, 230, 215, 0.66);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.seguradora-vehicles-form label > small {
+  color: rgba(210, 230, 215, 0.46);
+  font-size: 10.5px;
+}
+
+.seguradora-vehicles-form input,
+.seguradora-vehicles-form select {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #f0f7f2;
+  font-size: 13px;
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.14);
+}
+
+.seguradora-vehicles-form select option {
+  background: #0b1510;
+}
+
+.seguradora-vehicles-form input:disabled {
+  opacity: 0.6;
+}
+
+.seguradora-vehicles-form [aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px #f27a6b;
+}
+
+.seguradora-vehicles-error {
+  margin-bottom: 10px;
+  color: #f6a196;
+  font-size: 12.5px;
+}
+
+.seguradora-vehicles-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(210, 230, 215, 0.7);
+  font-size: 13px;
+}
+
+/* Origem da telemetria */
+.seguradora-source-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 16px;
+  background: rgba(7, 14, 11, 0.84);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1);
+  backdrop-filter: blur(14px);
+}
+
+.seguradora-source-switch-label > span,
+.seguradora-source-switch-label > small {
+  display: block;
+}
+
+.seguradora-source-switch-label > span {
+  color: rgba(240, 247, 242, 0.86);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.seguradora-source-switch-label > small {
+  margin-top: 3px;
+  color: rgba(210, 230, 215, 0.52);
+  font-size: 10.5px;
+}
+
+.seguradora-source-switch-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 6px;
+}
+
+.seguradora-source-switch-options button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(220, 235, 225, 0.62);
+  text-align: left;
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  transition: background-color 140ms ease-out, color 140ms ease-out, transform 140ms ease-out;
+}
+
+.seguradora-source-switch-options button:hover {
+  background: rgba(255, 255, 255, 0.075);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.seguradora-source-switch-options button[aria-pressed='true'] {
+  background: rgba(201, 162, 39, 0.16);
+  color: #f3da8e;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.28);
+}
+
+.seguradora-source-switch-options button > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.seguradora-source-switch-options button span,
+.seguradora-source-switch-options button strong,
+.seguradora-source-switch-options button small {
+  display: block;
+}
+
+.seguradora-source-switch-options button strong {
+  font-size: 12px;
+}
+
+.seguradora-source-switch-options button small {
+  margin-top: 2px;
+  color: rgba(210, 230, 215, 0.48);
+  font-size: 10px;
+}
+
+.seguradora-source-switch button:focus-visible,
+.seguradora-simulator button:focus-visible,
+.seguradora-simulator input:focus-visible {
+  outline: 2px solid #e8c96a;
+  outline-offset: 2px;
+}
+
+/* Laboratório 3D */
+.seguradora-simulator,
+.seguradora-simulator-loading {
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(9, 21, 15, 0.96), rgba(5, 12, 9, 0.95));
+  box-shadow:
+    0 0 0 1px rgba(232, 201, 106, 0.18),
+    0 20px 48px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(16px);
+}
+
+.seguradora-simulator-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 360px;
+  color: rgba(236, 244, 238, 0.72);
+  font-size: 13px;
+}
+
+.seguradora-simulator-loading svg {
+  width: 17px;
+  height: 17px;
+  color: #e8c96a;
+}
+
+.seguradora-simulator-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.seguradora-simulator-head > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e8c96a;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.seguradora-simulator-head > div > span svg {
+  width: 14px;
+  height: 14px;
+}
+
+.seguradora-simulator-head h2 {
+  margin-top: 5px !important;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.seguradora-simulator-head p {
+  margin-top: 5px !important;
+  color: rgba(220, 235, 225, 0.58);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.seguradora-simulator-head-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.seguradora-simulator-head-status > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.12);
+  color: #efd477;
+  font-size: 10.5px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.22);
+}
+
+.seguradora-simulator-head-status > strong svg {
+  width: 13px;
+  height: 13px;
+}
+
+.seguradora-simulator-head-status > strong.is-live {
+  background: rgba(48, 209, 88, 0.1);
+  color: #82ed99;
+  box-shadow: inset 0 0 0 1px rgba(125, 255, 154, 0.2);
+}
+
+.seguradora-simulator-history-offline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.08);
+  color: rgba(239, 218, 151, 0.82);
+  font-size: 10px;
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.16);
+}
+
+.seguradora-simulator-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+  min-height: 430px;
+}
+
+.seguradora-simulator-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 430px;
+  overflow: hidden;
+  border-radius: 0 0 0 22px;
+  background:
+    radial-gradient(circle at 48% 42%, rgba(34, 96, 61, 0.2), transparent 42%),
+    linear-gradient(180deg, rgba(6, 18, 12, 0.52), rgba(3, 8, 6, 0.9));
+}
+
+.seguradora-simulator-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.seguradora-simulator-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.seguradora-simulator-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.seguradora-simulator-webgl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  color: rgba(220, 235, 225, 0.62);
+  text-align: center;
+}
+
+.seguradora-simulator-webgl > svg {
+  width: 32px;
+  height: 32px;
+  color: #e8c96a;
+}
+
+.seguradora-simulator-webgl strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+}
+
+.seguradora-simulator-webgl p {
+  font-size: 11.5px;
+}
+
+.seguradora-simulator-stage-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.seguradora-simulator-stage-badges > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(4, 11, 8, 0.76);
+  color: rgba(229, 241, 232, 0.72);
+  font-size: 10px;
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.seguradora-simulator-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55f982;
+  box-shadow: 0 0 9px rgba(85, 249, 130, 0.72);
+}
+
+.seguradora-simulator-camera {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 6px;
+}
+
+.seguradora-simulator-camera button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background: rgba(4, 11, 8, 0.8);
+  color: rgba(236, 245, 238, 0.76);
+  font-size: 10.5px;
+  font-weight: 680;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.seguradora-simulator-camera button:hover {
+  background: rgba(232, 201, 106, 0.14);
+  color: #f6df98;
+}
+
+.seguradora-simulator-camera svg {
+  width: 14px;
+  height: 14px;
+}
+
+.seguradora-simulator-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 17px;
+  color: rgba(220, 235, 225, 0.42);
+  font-size: 9.5px;
+  pointer-events: none;
+}
+
+.seguradora-simulator-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+  padding: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.seguradora-simulator-control-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.seguradora-simulator-control-head span,
+.seguradora-simulator-control-head strong,
+.seguradora-simulator-control-head p {
+  display: block;
+}
+
+.seguradora-simulator-control-head span {
+  color: rgba(210, 230, 215, 0.48);
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.seguradora-simulator-control-head strong {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 14px;
+}
+
+.seguradora-simulator-control-head p {
+  margin-top: 3px !important;
+  color: rgba(220, 235, 225, 0.5);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.seguradora-simulator-control-head > button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(235, 243, 237, 0.68);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.seguradora-simulator-control-head > button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+.seguradora-simulator-control-head > button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seguradora-simulator-live-readings {
+  justify-content: flex-start;
+}
+
+.seguradora-simulator-live-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.seguradora-simulator-live-grid article {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.075);
+}
+
+.seguradora-simulator-live-grid article.is-wide {
+  grid-column: 1 / -1;
+}
+
+.seguradora-simulator-live-grid span,
+.seguradora-simulator-live-grid strong,
+.seguradora-simulator-live-grid small {
+  display: block;
+}
+
+.seguradora-simulator-live-grid span {
+  color: rgba(210, 230, 215, 0.5);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seguradora-simulator-live-grid strong {
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seguradora-simulator-live-grid small {
+  margin-top: 3px;
+  overflow: hidden;
+  color: rgba(220, 235, 225, 0.42);
+  font-size: 9.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.seguradora-simulator-live-flags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.seguradora-simulator-live-flags > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(48, 209, 88, 0.07);
+  color: #83ef9b;
+  box-shadow: inset 0 0 0 1px rgba(125, 255, 154, 0.14);
+}
+
+.seguradora-simulator-live-flags > div[data-alert='true'] {
+  background: rgba(255, 69, 58, 0.11);
+  color: #ff9189;
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 130, 0.22);
+}
+
+.seguradora-simulator-live-flags svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.seguradora-simulator-live-flags span,
+.seguradora-simulator-live-flags small,
+.seguradora-simulator-live-flags strong {
+  display: block;
+  min-width: 0;
+}
+
+.seguradora-simulator-live-flags small {
+  color: currentColor;
+  font-size: 8.5px;
+  font-weight: 650;
+  opacity: 0.68;
+  text-transform: uppercase;
+}
+
+.seguradora-simulator-live-flags strong {
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+.seguradora-axis-calibration {
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: rgba(95, 208, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(95, 208, 255, 0.13);
+}
+
+.seguradora-axis-calibration summary {
+  cursor: pointer;
+  color: rgba(220, 245, 255, 0.86);
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+.seguradora-axis-calibration > p {
+  margin: 7px 0 9px !important;
+  color: rgba(220, 235, 225, 0.5);
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.seguradora-axis-calibration > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.seguradora-axis-calibration label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(235, 245, 238, 0.72);
+  font-size: 9.5px;
+}
+
+.seguradora-axis-calibration-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.seguradora-axis-calibration button {
+  flex: 1;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(235, 245, 238, 0.72);
+  font-size: 9.5px;
+}
+
+.seguradora-simulator-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seguradora-simulator-presets button {
+  min-height: 38px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(225, 238, 228, 0.6);
+  font-size: 10.5px;
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-simulator-presets button:hover {
+  background: rgba(255, 255, 255, 0.075);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.seguradora-simulator-presets button[aria-pressed='true'] {
+  background: rgba(201, 162, 39, 0.16);
+  color: #f2d985;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.28);
+}
+
+.seguradora-simulator-episode {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.seguradora-simulator-episode-run {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(255, 69, 58, 0.11);
+  color: #ff9189;
+  font-size: 10.5px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 130, 0.24);
+}
+
+.seguradora-simulator-episode-run:hover:not(:disabled) {
+  background: rgba(255, 69, 58, 0.18);
+  color: #ffb0aa;
+}
+
+.seguradora-simulator-episode-run:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.seguradora-simulator-episode-run svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seguradora-simulator-episode-status {
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(230, 240, 232, 0.72);
+  font-size: 10px;
+  line-height: 1.4;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-simulator-episode-status[data-seguradora-episode-recording] {
+  background: rgba(255, 69, 58, 0.09);
+  color: #ffa39c;
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 130, 0.2);
+}
+
+.seguradora-simulator-episode-status.is-done {
+  background: rgba(48, 209, 88, 0.09);
+  color: #8bef9f;
+  box-shadow: inset 0 0 0 1px rgba(125, 255, 154, 0.2);
+}
+
+.seguradora-simulator-episode-status.is-error {
+  background: rgba(255, 69, 58, 0.12);
+  color: #ff9189;
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 130, 0.25);
+}
+
+.seguradora-simulator-ranges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.seguradora-simulator-ranges label:first-child {
+  grid-column: 1 / -1;
+}
+
+.seguradora-simulator-ranges label,
+.seguradora-simulator-ranges label > span {
+  display: block;
+  min-width: 0;
+}
+
+.seguradora-simulator-ranges label > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+  color: rgba(220, 235, 225, 0.56);
+  font-size: 10px;
+}
+
+.seguradora-simulator-ranges label > span strong {
+  color: rgba(255, 255, 255, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+.seguradora-simulator-ranges input {
+  width: 100%;
+  accent-color: #d4ad2d;
+  cursor: pointer;
+}
+
+.seguradora-simulator-flags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seguradora-simulator-flags button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: rgba(48, 209, 88, 0.07);
+  color: #83ef9b;
+  font-size: 10px;
+  font-weight: 680;
+  box-shadow: inset 0 0 0 1px rgba(125, 255, 154, 0.16);
+}
+
+.seguradora-simulator-flags button[aria-pressed='true'] {
+  background: rgba(255, 69, 58, 0.12);
+  color: #ff9189;
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 130, 0.25);
+}
+
+.seguradora-simulator-flags svg {
+  width: 14px;
+  height: 14px;
+}
+
+.seguradora-simulator-disclaimer {
+  margin-top: auto !important;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: rgba(201, 162, 39, 0.08);
+  color: rgba(239, 218, 151, 0.72);
+  font-size: 10px;
+  line-height: 1.4;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.14);
+}
+
+/* Telemetria de campo */
+.seguradora-telemetry {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(7, 14, 11, 0.9);
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.11),
+    0 18px 44px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+}
+
+.seguradora-telemetry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 16px;
+}
+
+.seguradora-telemetry-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.seguradora-telemetry-risk-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  background: rgba(48, 209, 88, 0.12);
+  color: #7dff9a;
+  box-shadow: 0 0 0 1px rgba(125, 255, 154, 0.22);
+}
+
+.seguradora-telemetry-risk-icon.alert {
+  background: rgba(255, 69, 58, 0.15);
+  color: #ff8a82;
+  box-shadow: 0 0 0 1px rgba(255, 138, 130, 0.26);
+}
+
+.seguradora-telemetry-risk-icon svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2;
+}
+
+.seguradora-telemetry-eyebrow {
+  margin-bottom: 4px;
+  color: rgba(210, 230, 215, 0.46);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.seguradora-telemetry-identity h2 {
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.seguradora-telemetry-connection {
+  display: grid;
+  grid-template-columns: auto 34px;
+  align-items: center;
+  justify-items: end;
+  gap: 2px 10px;
+}
+
+.seguradora-telemetry-connection > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(48, 209, 88, 0.12);
+  color: #7dff9a;
+  font-size: 10.5px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(125, 255, 154, 0.2);
+}
+
+.seguradora-telemetry-connection > span[data-freshness='checking'] {
+  background: rgba(201, 162, 39, 0.12);
+  color: #e8c96a;
+  box-shadow: 0 0 0 1px rgba(232, 201, 106, 0.22);
+}
+
+.seguradora-telemetry-connection > span[data-freshness='stale'] {
+  background: rgba(255, 159, 10, 0.13);
+  color: #ffc46b;
+  box-shadow: 0 0 0 1px rgba(255, 196, 107, 0.24);
+}
+
+.seguradora-telemetry-connection > span[data-connection='connecting'],
+.seguradora-telemetry-connection > span[data-connection='reconnecting'] {
+  background: rgba(201, 162, 39, 0.12);
+  color: #e8c96a;
+  box-shadow: 0 0 0 1px rgba(232, 201, 106, 0.22);
+}
+
+.seguradora-telemetry-connection > span[data-connection='stopped'] {
+  background: rgba(255, 69, 58, 0.12);
+  color: #ff8a82;
+  box-shadow: 0 0 0 1px rgba(255, 138, 130, 0.2);
+}
+
+.seguradora-telemetry-connection > span svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2;
+}
+
+.seguradora-telemetry-connection small {
+  grid-column: 1;
+  color: rgba(210, 230, 215, 0.42);
+  font-size: 10px;
+}
+
+.seguradora-telemetry-connection button {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(230, 240, 232, 0.7);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1);
+  transition-property: background-color, color, transform;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.seguradora-telemetry-connection button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.seguradora-telemetry-connection button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seguradora-telemetry-warning {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px !important;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 159, 10, 0.1);
+  color: #ffc46b;
+  font-size: 11px;
+  line-height: 1.4;
+  box-shadow: 0 0 0 1px rgba(255, 196, 107, 0.2);
+}
+
+.seguradora-telemetry-warning svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.seguradora-risk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.seguradora-risk-grid article {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(48, 209, 88, 0.07);
+  color: #7dff9a;
+  box-shadow: 0 0 0 1px rgba(125, 255, 154, 0.16);
+}
+
+.seguradora-risk-grid article[data-active='true'] {
+  background: rgba(255, 69, 58, 0.11);
+  color: #ff8a82;
+  box-shadow:
+    0 0 0 1px rgba(255, 138, 130, 0.24),
+    0 10px 24px rgba(140, 24, 18, 0.1);
+}
+
+.seguradora-risk-grid article > svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  stroke-width: 2;
+}
+
+.seguradora-risk-grid span,
+.seguradora-risk-grid strong {
+  display: block;
+}
+
+.seguradora-risk-grid span {
+  color: rgba(220, 235, 225, 0.48);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.seguradora-risk-grid strong {
+  margin-top: 3px;
+  color: currentColor;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.seguradora-sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.seguradora-sensor-grid article {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 88px;
+  padding: 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.085);
+}
+
+.seguradora-sensor-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: rgba(201, 162, 39, 0.1);
+  color: #e8c96a;
+}
+
+.seguradora-sensor-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+
+.seguradora-sensor-grid article > div {
+  min-width: 0;
+}
+
+.seguradora-sensor-grid article span,
+.seguradora-sensor-grid article strong,
+.seguradora-sensor-grid article small {
+  display: block;
+}
+
+.seguradora-sensor-grid article > div > span {
+  color: rgba(210, 230, 215, 0.48);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seguradora-sensor-grid strong {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.seguradora-sensor-grid strong small {
+  display: inline;
+  color: rgba(220, 235, 225, 0.52);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.seguradora-sensor-grid article > div > small {
+  margin-top: 5px;
+  color: rgba(210, 230, 215, 0.4);
+  font-size: 9.5px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.seguradora-telemetry-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 2px 0;
+}
+
+.seguradora-telemetry-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.seguradora-telemetry-source > svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: #e8c96a;
+}
+
+.seguradora-telemetry-source strong,
+.seguradora-telemetry-source span {
+  display: block;
+}
+
+.seguradora-telemetry-source strong {
+  color: rgba(230, 240, 232, 0.72);
+  font-size: 10.5px;
+}
+
+.seguradora-telemetry-source span,
+.seguradora-telemetry-footer > p {
+  color: rgba(210, 230, 215, 0.4);
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.seguradora-telemetry-footer > p {
+  max-width: 430px;
+  text-align: right;
+}
+
+.seguradora-telemetry-action {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(260px, 0.85fr) minmax(210px, 0.65fr);
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(201, 162, 39, 0.08);
+  box-shadow: 0 0 0 1px rgba(232, 201, 106, 0.18);
+}
+
+.seguradora-telemetry-action-copy > span {
+  color: #e8c96a;
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.seguradora-telemetry-action-copy h3 {
+  margin-top: 4px !important;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.seguradora-telemetry-action-copy p {
+  margin-top: 5px !important;
+  color: rgba(220, 235, 225, 0.52);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.seguradora-telemetry-controls {
+  display: grid;
+  gap: 7px;
+}
+
+.seguradora-telemetry-team-select {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.seguradora-telemetry-team-select > span {
+  color: rgba(210, 230, 215, 0.44);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seguradora-telemetry-team-select select {
+  width: 100%;
+  height: 34px;
+  padding: 0 28px 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 11.5px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.seguradora-telemetry-team-select option {
+  color: #101512;
+}
+
+.seguradora-telemetry-team-summary {
+  color: rgba(210, 230, 215, 0.44);
+  font-size: 9.5px;
+  text-align: right;
+}
+
+.seguradora-telemetry-run {
+  display: grid;
+  gap: 8px;
+}
+
+.seguradora-telemetry-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 390px;
+  place-content: center;
+  color: rgba(220, 235, 225, 0.62);
+  text-align: center;
+}
+
+.seguradora-telemetry-empty > svg {
+  width: 28px;
+  height: 28px;
+  color: #e8c96a;
+}
+
+.seguradora-telemetry-empty strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+}
+
+.seguradora-telemetry-empty p {
+  max-width: 420px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.seguradora-telemetry-empty button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  margin-top: 4px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgba(201, 162, 39, 0.18);
+  color: #f0d78a;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(232, 201, 106, 0.26);
+  transition-property: background-color, transform;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.seguradora-telemetry-empty button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.seguradora-telemetry-skeleton {
+  display: grid;
+  gap: 12px;
+  min-height: 390px;
+  padding: 8px 0;
+}
+.seguradora-telemetry-skeleton-head,
+.seguradora-telemetry-skeleton-grid {
+  display: block;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  animation: luca-auth-pulse 1.8s ease-in-out infinite;
+}
+.seguradora-telemetry-skeleton-head { height: 72px; }
+.seguradora-telemetry-skeleton-grid { height: 120px; }
+
+/* Contexto setorial compacto */
+.seguradora-context {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.seguradora-context-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(8, 16, 12, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.seguradora-context-card span {
+  color: rgba(210, 230, 215, 0.48);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.seguradora-context-card strong {
+  color: #e8c96a;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.seguradora-context-card p {
+  color: rgba(230, 240, 232, 0.62);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+/* Filtros */
+.seguradora-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(8, 16, 12, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.seguradora-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.seguradora-search {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.seguradora-search svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: rgba(210, 230, 215, 0.45);
+  pointer-events: none;
+}
+
+.seguradora-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 38px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13px;
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-search input::placeholder {
+  color: rgba(210, 230, 215, 0.42);
+}
+
+.seguradora-search input:focus {
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.45);
+}
+
+.seguradora-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.seguradora-chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(230, 240, 232, 0.7);
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.seguradora-chip:hover {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.seguradora-chip[aria-pressed='true'] {
+  background: rgba(201, 162, 39, 0.22);
+  color: #f0d78a;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.4);
+}
+
+.seguradora-chip-label {
+  margin-right: 2px;
+  color: rgba(210, 230, 215, 0.42);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Grade de casos */
+.seguradora-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.seguradora-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 20px;
+  border-radius: 18px;
+  background: rgba(8, 16, 12, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: rgba(230, 240, 232, 0.62);
+  text-align: center;
+  font-size: 14px;
+}
+.seguradora-empty strong {
+  color: rgba(240, 248, 242, 0.88);
+  font-size: 15px;
+}
+.seguradora-empty p {
+  max-width: 46ch;
+  margin: 0;
+  line-height: 1.45;
+  font-size: 13px;
+}
+.seguradora-empty button {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: rgba(232, 214, 122, 0.16);
+  color: #efe4a8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.seguradora-case-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 268px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(8, 14, 11, 0.92);
+  text-align: left;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.seguradora-case-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 201, 106, 0.28),
+    0 18px 36px rgba(0, 0, 0, 0.36);
+}
+
+.seguradora-case-card:focus-visible {
+  outline: 2px solid #e8c96a;
+  outline-offset: 2px;
+}
+
+.seguradora-case-card-media {
+  position: relative;
+  height: 148px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.seguradora-case-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms ease;
+}
+
+.seguradora-case-card:hover .seguradora-case-card-media img {
+  transform: scale(1.04);
+}
+
+.seguradora-case-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(4, 10, 8, 0.88) 100%);
+  pointer-events: none;
+}
+
+.seguradora-severity {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.seguradora-severity-critica {
+  background: rgba(255, 69, 58, 0.28);
+  color: #ff8a82;
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 130, 0.35);
+}
+
+.seguradora-severity-alta {
+  background: rgba(255, 159, 10, 0.26);
+  color: #ffc46b;
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 107, 0.35);
+}
+
+.seguradora-severity-media {
+  background: rgba(232, 201, 106, 0.2);
+  color: #e8c96a;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.32);
+}
+
+.seguradora-severity-baixa {
+  background: rgba(48, 209, 88, 0.2);
+  color: #7dff9a;
+  box-shadow: inset 0 0 0 1px rgba(125, 255, 154, 0.3);
+}
+
+.seguradora-case-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+
+.seguradora-case-card-body h3 {
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.seguradora-case-card-body p {
+  color: rgba(220, 235, 225, 0.62);
+  font-size: 11.5px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.seguradora-case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: rgba(210, 230, 215, 0.55);
+  font-size: 11px;
+}
+
+.seguradora-case-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.seguradora-case-meta svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.75;
+}
+
+/* Launch stage (sem scroll de página) */
+.seguradora-launch {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 8, 6, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.seguradora-launch-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  width: min(100%, 1080px);
+  height: min(100%, 640px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: rgba(8, 14, 11, 0.96);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 28px 64px rgba(0, 0, 0, 0.5);
+}
+
+.seguradora-launch-case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-launch-hero {
+  position: relative;
+  height: 210px;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.seguradora-launch-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.seguradora-launch-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 10, 8, 0.15) 0%, rgba(8, 14, 11, 0.95) 100%);
+}
+
+.seguradora-launch-back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(6, 12, 10, 0.72);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.seguradora-launch-back:hover {
+  background: rgba(12, 22, 18, 0.88);
+}
+
+.seguradora-launch-case-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 16px 18px 18px;
+  overflow: hidden;
+}
+
+.seguradora-launch-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seguradora-launch-badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.16);
+  color: #e8c96a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.25);
+}
+
+.seguradora-launch-case-body h2 {
+  color: rgba(255, 255, 255, 0.97);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.seguradora-launch-situation {
+  color: rgba(230, 240, 232, 0.78);
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.seguradora-launch-signals {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.seguradora-launch-signals h3 {
+  margin-bottom: 6px;
+  color: rgba(210, 230, 215, 0.48);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.seguradora-launch-signals ul {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.seguradora-launch-signals li {
+  color: rgba(220, 235, 225, 0.72);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.seguradora-launch-signals li::before {
+  content: '• ';
+  color: #e8c96a;
+}
+
+.seguradora-launch-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: rgba(210, 230, 215, 0.58);
+  font-size: 11.5px;
+}
+
+.seguradora-launch-meta-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.seguradora-launch-meta-row svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.75;
+}
+
+/* squad side */
+.seguradora-launch-squad {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px;
+  gap: 12px;
+  background: rgba(6, 12, 10, 0.55);
+}
+
+.seguradora-launch-squad-head h2 {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.seguradora-launch-squad-head p {
+  margin-top: 4px;
+  color: rgba(220, 235, 225, 0.58);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.seguradora-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(220, 235, 225, 0.62);
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.seguradora-mode-switch button:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.seguradora-mode-switch button.active {
+  background: rgba(201, 162, 39, 0.22);
+  color: #f0d78a;
+}
+
+.seguradora-mode-switch button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seguradora-squad-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.seguradora-squad-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.seguradora-squad-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.seguradora-squad-item[aria-pressed='true'] {
+  background: rgba(201, 162, 39, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.38);
+}
+
+.seguradora-squad-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: rgba(8, 16, 12, 0.8);
+  color: #e8c96a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-squad-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seguradora-squad-item strong {
+  display: block;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.seguradora-squad-item p {
+  margin-top: 2px;
+  color: rgba(220, 235, 225, 0.55);
+  font-size: 11px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.seguradora-squad-slugs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.seguradora-squad-slugs span {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(210, 230, 215, 0.5);
+  font-size: 9px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-launch-summary {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(220, 235, 225, 0.7);
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.seguradora-launch-summary strong {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.seguradora-launch-error,
+.seguradora-templates-error {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 69, 58, 0.12);
+  color: #ff8a82;
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 130, 0.25);
+}
+
+.seguradora-templates-error {
+  background: rgba(255, 159, 10, 0.12);
+  color: #ffc46b;
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 107, 0.25);
+}
+.seguradora-templates-error p { margin: 0 0 8px; }
+.seguradora-templates-error button {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(255, 196, 107, 0.16);
+  color: #ffc46b;
+  font-size: 11px;
+  font-weight: 700;
+}
+.seguradora-squad-skeleton {
+  display: grid;
+  gap: 8px;
+}
+.seguradora-squad-skeleton span {
+  display: block;
+  height: 72px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  animation: luca-auth-pulse 1.8s ease-in-out infinite;
+}
+
+.seguradora-run-btn {
+  display: inline-flex;
+  width: 100%;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #d4af37 0%, #b8922a 100%);
+  color: #141008;
+  font-size: 13.5px;
+  font-weight: 750;
+  box-shadow: 0 8px 20px rgba(184, 146, 42, 0.28);
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+.seguradora-run-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.seguradora-run-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.seguradora-run-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.seguradora-run-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.seguradora-run-hint {
+  color: rgba(210, 230, 215, 0.42);
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.seguradora-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(220, 235, 225, 0.65);
+  font-size: 13px;
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+  .seguradora-source-switch {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .seguradora-simulator-workspace {
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+  }
+
+  .seguradora-telemetry-action {
+    grid-template-columns: minmax(220px, 1fr) minmax(260px, 1fr);
+  }
+
+  .seguradora-telemetry-run {
+    grid-column: 1 / -1;
+  }
+
+  .seguradora-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .seguradora-page-scroll {
+    padding: 18px 16px 28px;
+  }
+
+  .seguradora-context {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-simulator-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-simulator-stage {
+    min-height: 360px;
+    border-radius: 0;
+  }
+
+  .seguradora-simulator-controls {
+    border-top: 1px solid rgba(255, 255, 255, 0.075);
+    border-left: 0;
+  }
+
+  .seguradora-sensor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seguradora-telemetry-action {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-telemetry-run {
+    grid-column: auto;
+  }
+
+  .seguradora-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seguradora-launch {
+    padding: 12px;
+    align-items: stretch;
+  }
+
+  .seguradora-launch-panel {
+    grid-template-columns: 1fr;
+    height: min(100%, 720px);
+    overflow-y: auto;
+  }
+
+  .seguradora-launch-case {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .seguradora-launch-hero {
+    height: 160px;
+  }
+
+  .seguradora-squad-list {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Com quatro abas, 2x2 segura o chip do veículo na primeira tela (vence a regra de 640px). */
+  .seguradora-page .seguradora-view-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .seguradora-view-switch button {
+    min-height: 42px;
+    padding: 6px 10px;
+  }
+
+  .seguradora-view-switch small {
+    display: none;
+  }
+
+  .seguradora-vehicle-bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .seguradora-vehicle-bar label {
+    flex: 1 1 0;
+  }
+
+  .seguradora-vehicle-bar select {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  /* O select ocupa a primeira linha inteira; nota e Gerenciar descem juntos. */
+  .seguradora-vehicle-bar label > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .seguradora-vehicle-bar label {
+    flex-basis: calc(100% - 30px);
+  }
+
+  .seguradora-vehicle-bar small {
+    order: 3;
+    flex: 1 1 0;
+  }
+
+  .seguradora-vehicle-bar button {
+    order: 4;
+  }
+
+  .seguradora-vehicles {
+    padding: 14px;
+  }
+
+  .seguradora-vehicles-head {
+    flex-direction: column;
+  }
+
+  .seguradora-vehicles-form {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-source-switch {
+    padding: 12px;
+  }
+
+  .seguradora-source-switch-options {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-simulator,
+  .seguradora-simulator-loading {
+    border-radius: 18px;
+  }
+
+  .seguradora-simulator-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .seguradora-simulator-stage {
+    min-height: 280px;
+  }
+
+  .seguradora-simulator-stage-badges {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .seguradora-simulator-stage-badges > span:last-child,
+  .seguradora-simulator-hint {
+    display: none;
+  }
+
+  .seguradora-simulator-camera {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .seguradora-simulator-camera button {
+    min-height: 42px;
+  }
+
+  .seguradora-simulator-controls {
+    padding: 14px;
+  }
+
+  .seguradora-simulator-ranges,
+  .seguradora-simulator-flags {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-simulator-ranges label:first-child {
+    grid-column: auto;
+  }
+
+  .seguradora-telemetry {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .seguradora-telemetry-head,
+  .seguradora-telemetry-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .seguradora-telemetry-connection {
+    justify-items: start;
+  }
+
+  .seguradora-risk-grid,
+  .seguradora-sensor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-telemetry-footer > p {
+    text-align: left;
+  }
+
+  .seguradora-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seguradora-case-card {
+    min-height: 240px;
+  }
+
+  .seguradora-case-card-media {
+    height: 132px;
+  }
+}
+
+/* Rural simulation: keep the scene large while the expanded catalog stays compact. */
+.seguradora-simulator-stage { min-height: 590px; }
+.seguradora-simulator-credit {
+  position: absolute; left: 14px; right: 14px; bottom: 9px;
+  margin: 0; color: #f2f4f0; font-size: 10px; line-height: 1.5;
+  text-shadow: 0 1px 4px #182724;
+}
+.seguradora-simulator-credit a { color: inherit; text-decoration: underline; }
+.seguradora-simulator-hint { bottom: 33px; color: #f2f4f0; text-shadow: 0 1px 4px #182724; }
+.seguradora-simulator-camera { bottom: 57px; }
+.seguradora-scenario-select { display: grid; gap: 8px; }
+.seguradora-scenario-select > span { font-size: 11px; color: #a8b9af; }
+.seguradora-scenario-select select {
+  width: 100%; padding: 13px 10px; border: 1px solid #536954;
+  border-radius: 8px; background: #182b20; color: #f1f5ec; font: inherit; font-size: 13px;
+}
+.seguradora-outcome-select select { padding: 9px 10px; }
+.seguradora-outcome-select small { font-size: 10px; line-height: 1.4; color: #9dac9f; }
+.seguradora-scenario-vehicle-notice { display: block; margin-top: 4px; font-size: 10.5px; line-height: 1.4; color: #f0d78a; }
+.seguradora-scenario-phase { display: grid; gap: 8px; padding: 13px; border-left: 3px solid #e6c769; background: #e6c7690d; }
+.seguradora-scenario-phase > span { font-size: 12px; color: #e9cc7c; }
+.seguradora-scenario-phase strong { font-size: 22px; color: #f3f5ef; }
+.seguradora-scenario-phase progress { width: 100%; height: 5px; accent-color: #e6c769; }
+.seguradora-scenario-phase small { font-size: 10px; line-height: 1.4; color: #9dac9f; }
+@media (max-width: 700px) {
+  .seguradora-simulator-stage { min-height: 440px; }
+  .seguradora-simulator-credit { font-size: 8px; }
+}
+
+/* Compact operational reading stays with the machine when the controls scroll. */
+.seguradora-simulator-readout {
+  position: absolute; top: 53px; left: 14px; display: flex; gap: 6px;
+  max-width: calc(100% - 28px); pointer-events: none;
+}
+.seguradora-simulator-readout > div {
+  padding: 8px 11px; border: 1px solid #ffffff26; border-radius: 9px;
+  background: #12241fd9; color: #edf3ed;
+}
+.seguradora-simulator-readout span { display: block; max-width: 240px; font-size: 10px; line-height: 1.4; color: #d0dfd4; }
+.seguradora-simulator-readout strong { display: block; margin-top: 2px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.seguradora-simulator-readout small { font-size: 10px; font-weight: 400; }
+.seguradora-simulator-readout [data-alert='true'] { background: #6c261ee8; border-color: #ffb39787; }
+@media(max-width:700px) {
+  .seguradora-simulator-readout { top: 48px; left: 10px; max-width: calc(100% - 20px); }
+  .seguradora-simulator-readout > div { padding: 6px 8px; }
+  .seguradora-simulator-readout span { font-size: 9px; max-width: 160px; }
+  .seguradora-simulator-readout strong { font-size: 13px; }
+}
+
+/* ==== Módulo de risco contextual, exportação e alertas (Laboratório/SEGURADORA) ==== */
+/* Operational journey: quiet surfaces, readable evidence, explicit status. */
+.seguradora-section-heading { margin: 28px 0 14px; max-width: 80ch; }
+.seguradora-section-heading > span { color: #9fb8b0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.seguradora-section-heading h2 { margin-top: 7px; font-size: 22px; letter-spacing: -.025em; color: #f2f7f5; }
+.seguradora-section-heading p { margin-top: 8px; color: #bacbc5; line-height: 1.6; font-size: 14px; }
+.seguradora-risk-assessment { margin: 22px 0; padding: 24px; background: #101d19; border: 1px solid #3b5148; border-radius: 16px; color: #eef5f1; }
+.seguradora-risk-assessment .seguradora-section-heading { margin-top: 0; }
+.seguradora-risk-workspace { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, 1fr); gap: 28px; margin: 22px 0; }
+.seguradora-risk-form { display: grid; gap: 16px; }
+.seguradora-risk-form label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+.seguradora-risk-form :is(input,select) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #62766e; border-radius: 7px; background: #0c1512; color: #f2f7f5; font: inherit; }
+.seguradora-risk-form small, .seguradora-risk-limit { font-size: 12px; line-height: 1.6; color: #b8c9c1; }
+.seguradora-score { border-left: 1px solid #43594f; padding-left: 28px; }
+.seguradora-score > span { font-size: 12px; color: #b8c9c1; }
+.seguradora-score-number { font-size: 64px; line-height: 1.25; font-weight: 650; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.seguradora-score-number small { font-size: 20px; letter-spacing: 0; margin-left: 8px; color: #a8beb3; }
+.seguradora-score > strong { font-size: 15px; }
+.seguradora-score p { margin-top: 12px; color: #c0cfc8; line-height: 1.6; font-size: 13px; }
+.seguradora-score[data-level="Alto"] > strong { color: #ffb6a4; }
+.seguradora-score[data-level="Médio"] > strong { color: #f6d18b; }
+.seguradora-score meter { width: 100%; height: 12px; margin-top: 16px; }
+.seguradora-risk-details { border-top: 1px solid #40554b; padding: 16px 0; margin-top: 16px; font-size: 14px; }
+.seguradora-risk-details summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.seguradora-risk-details p { margin-top: 12px; line-height: 1.6; }
+.seguradora-risk-table-wrap { overflow-x: auto; }
+.seguradora-risk-details table { width: 100%; border-collapse: collapse; margin-top: 16px; text-align: left; font-size: 13px; }
+.seguradora-risk-details :is(th,td) { padding: 12px 10px; border-bottom: 1px solid #32483d; }
+.seguradora-risk-details th { font-size: 11px; text-transform: uppercase; color: #bed0c6; }
+.seguradora-risk-details td small { display: block; color: #a9bfb3; margin-top: 5px; }
+.seguradora-risk-save { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.seguradora-risk-save button, .seguradora-assessment-list button, .seguradora-risk-details p button { min-height: 44px; padding: 10px 16px; border-radius: 7px; background: #d5eadf; color: #14271d; font-size: 13px; font-weight: 700; }
+.seguradora-risk-save button:disabled { opacity: .5; cursor: not-allowed; }
+.seguradora-risk-save span { font-size: 13px; color: #c0d0c7; }
+.seguradora-assessment-list { list-style: none; padding: 0; }
+.seguradora-assessment-list li { display: flex; justify-content: space-between; gap: 16px; align-items: center; border-bottom: 1px solid #3c5147; padding: 16px 0; }
+.seguradora-assessment-list small { display: block; margin-top: 6px; color: #b7cbbf; font-size: 12px; }
+.seguradora-coverage-note { border-left: 3px solid #c9ad74; padding: 10px 14px; font-size: 13px; line-height: 1.6; background: #20291d; color: #e2decf; }
+.seguradora-operational-alert { display: flex; gap: 14px; align-items: flex-start; margin: 16px 0; padding: 18px; border: 1px solid #bd6c58; border-left: 4px solid #ee977d; border-radius: 8px; background: #38231e; color: #ffd8ca; }
+.seguradora-operational-alert > svg { flex-shrink: 0; width: 24px; }
+.seguradora-operational-alert p { margin-top: 6px; line-height: 1.6; font-size: 13px; }
+.seguradora-page :is(button, input, select, summary):focus-visible { outline: 3px solid #f4d589; outline-offset: 4px; }
+.seguradora-bench-controls { margin: 18px 0 32px; }
+@media (max-width: 640px) {
+  .seguradora-risk-assessment { padding: 18px; }
+  .seguradora-risk-workspace { grid-template-columns: 1fr; gap: 24px; }
+  .seguradora-score { padding-left: 0; padding-top: 20px; border-left: 0; border-top: 1px solid #43594f; }
+  .seguradora-assessment-list li { align-items: flex-start; flex-direction: column; }
+  .seguradora-view-switch { width: 100%; grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seguradora-page *, .seguradora-page *::before, .seguradora-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.seguradora-risk-grid article[data-unknown="true"] { background: #292b21; border-color: #827958; color: #e6d7ac; }
+.seguradora-risk-grid article[data-unknown="true"] :is(svg,strong) { color: #e6d7ac; }
+
+.seguradora-episode-selection { font-size: 13px; line-height: 1.6; color: #c0d0c7; overflow-wrap: anywhere; }
+.seguradora-episode-selection button { padding: 8px 12px; min-height: 40px; border-radius: 6px; background: #d5eadf; color: #14271d; }
+
+.seguradora-telemetry-export { display: grid; gap: 16px; margin: 22px 0; padding: 22px; border: 1px solid #3b5148; border-radius: 14px; background: #101d19; color: #eef5f1; }
+.seguradora-telemetry-export h3 { font-size: 18px; }
+.seguradora-telemetry-export p { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #c0d0c7; overflow-wrap: anywhere; }
+.seguradora-telemetry-export-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.seguradora-telemetry-export-actions label { display: grid; gap: 7px; font-size: 12px; }
+.seguradora-telemetry-export-actions select { min-height: 44px; padding: 8px 12px; border: 1px solid #62766e; border-radius: 7px; background: #0c1512; color: #f2f7f5; font: inherit; }
+.seguradora-telemetry-export-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 7px; background: #d5eadf; color: #14271d; font-size: 13px; font-weight: 700; }
+.seguradora-telemetry-export-actions button:last-child { background: transparent; color: #d5eadf; box-shadow: inset 0 0 0 1px #62766e; }
+.seguradora-telemetry-export-actions button:disabled, .seguradora-telemetry-export-actions select:disabled { opacity: .5; cursor: not-allowed; }
+.seguradora-telemetry-export-actions button svg { width: 16px; height: 16px; }
+.seguradora-telemetry-export .seguradora-launch-error { color: #ffd8ca; }
+
+/* A near-square rural viewport keeps the full truck and the landscape in view. */
+@media (min-width: 1001px) {
+  .seguradora-simulator:not(.is-studio) .seguradora-simulator-stage { aspect-ratio: 1040 / 992; }
+}
+
+@media (min-width: 1600px) {
+  .seguradora-page-inner:has(.seguradora-simulator) { width: min(100%, 1442px); }
+  .seguradora-simulator:not(.is-studio) .seguradora-simulator-workspace { grid-template-columns: minmax(0, 1fr) 400px; }
+}
+.seguradora-simulator-stage { container-type: inline-size; }
+@container (min-width: 950px) {
+  .seguradora-simulator-stage-badges { top: 20px; left: 18px; right: 18px; }
+  .seguradora-simulator-stage-badges > span { min-height: 38px; padding-inline: 13px; font-size: 14px; gap: 9px; }
+  .seguradora-simulator-led { width: 9px; height: 9px; }
+  .seguradora-simulator-readout { top: 78px; left: 18px; gap: 8px; }
+  .seguradora-simulator-readout > div { padding: 12px 16px; border-radius: 12px; }
+  .seguradora-simulator-readout span, .seguradora-simulator-readout small { font-size: 14px; }
+  .seguradora-simulator-readout strong { font-size: 21px; margin-top: 4px; }
+  .seguradora-simulator-camera { right: 18px; bottom: 80px; gap: 9px; }
+  .seguradora-simulator-camera button { min-height: 54px; padding-inline: 16px; font-size: 14px; border-radius: 14px; }
+  .seguradora-simulator-hint { left: 18px; bottom: 48px; font-size: 12px; }
+  .seguradora-simulator-credit { left: 18px; bottom: 12px; font-size: 14px; }
+}

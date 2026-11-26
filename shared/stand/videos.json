@@ -1,0 +1,59 @@
+[
+  {
+    "id": "luca-em-reais",
+    "titulo": "O LUCA em reais: quem perde com o acidente e quem economiza",
+    "arquivo": "/stand/videos/luca-em-reais.mp4",
+    "duracao_s": 70.6,
+    "perguntas_exemplo": [
+      "o que o luca faz em poucas palavras",
+      "pra que serve isso no dia a dia do produtor",
+      "qual o prejuízo quando um trator bate",
+      "qual o tamanho do prejuízo quando acontece um acidente na lavoura",
+      "como isso ajuda a economizar",
+      "quem ganha dinheiro com isso",
+      "o luca serve pra evitar acidente com sono também",
+      "isso evita prejuízo no campo",
+      "o que acontece se o tratorista dormir no volante",
+      "a câmera percebe quando o motorista está com sono",
+      "explica de um jeito simples o que é a solução de vocês"
+    ],
+    "resumo_falado": "Em pouco mais de um minuto: um trator vale cerca de quatrocentos mil reais e o acidente custa caro para todo mundo. O sensor e a câmera de sono avisam antes, cada susto vira um registro, e acidente evitado é conta que ninguém paga. É um protótipo com dados de demonstração; preço e desconto no seguro ainda não estão definidos."
+  },
+  {
+    "id": "painel-seguradora",
+    "titulo": "O que a seguradora vê no painel",
+    "arquivo": "/stand/videos/painel-seguradora.mp4",
+    "duracao_s": 49.3,
+    "perguntas_exemplo": [
+      "o que a seguradora vê nesse sistema",
+      "como fica o painel pra seguradora",
+      "o que a seguradora ganha com isso",
+      "como a sompa acompanha os tratores dos clientes",
+      "o que aparece pro pessoal da seguradora",
+      "como a seguradora enxerga a carteira e a frota",
+      "a seguradora consegue ver os episódios de risco",
+      "me mostra a visão da seguradora",
+      "como o analista de seguro usa isso no dia a dia",
+      "como a seguradora vê a análise feita pelos agentes"
+    ],
+    "resumo_falado": "Aqui é a visão da seguradora: casos de exemplo do campo, uma frota de demonstração e um episódio gravado no simulador. Com um clique, a bancada de agentes de IA analisa as evidências e recomenda o que mudar na próxima safra. Valores e apólices ainda não entram."
+  },
+  {
+    "id": "painel-segurado",
+    "titulo": "O que o produtor segurado vê",
+    "arquivo": "/stand/videos/painel-segurado.mp4",
+    "duracao_s": 42.0,
+    "perguntas_exemplo": [
+      "o que o produtor vê",
+      "e o segurado, o que ele enxerga no sistema",
+      "o que o dono do trator ganha com isso",
+      "como fica pro agricultor",
+      "o fazendeiro consegue ver os alertas do trator dele",
+      "me mostra a visão do segurado",
+      "o produtor rural acompanha o histórico da máquina dele",
+      "o que melhora no seguro do produtor",
+      "o cliente da seguradora vê o que aconteceu com o trator dele"
+    ],
+    "resumo_falado": "Aqui é o lado do produtor, hoje dentro do painel: ele cadastra o trator, testa uma curva em ladeira no simulador e a parada a tempo vira um episódio gravado a favor dele. Uma tela só do produtor ainda não existe."
+  }
+]

@@ -1,0 +1,19 @@
+/* Gameplay da Simulação: palco em tela cheia, painel e desafio da Operador por cima. */
+/* O HUD (painel, mapa, alerta, resultado) mede em cqh/cqw: escala pelo quadro do jogo,
+   não pela janela. Em tela inteira dá o mesmo que vh/vw; embutido na página, o painel e
+   o mapa ficam dentro do quadro em vez de crescer com a altura da janela. */
+.gameplay-vista { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:8; padding:5px 10px; border-radius:8px; background:#111e18df; color:#fff; font:12px system-ui; white-space:nowrap; pointer-events:none; }
+@media(max-width:600px) { .gameplay-vista { bottom:auto; top:310px; left:10px; transform:none; max-width:230px; white-space:normal; } }
+/* Placar de abertura/resultado do desafio fica no centro: a pílula da vista sai enquanto ele está na tela. */
+.gameplay-kiosk:has(.gameplay-abertura, .gameplay-resultado) .gameplay-vista { display:none; }
+.gameplay-kiosk { position: absolute; inset: 0; overflow: hidden; background: #07100c; user-select: none; container-type: size; }
+.gameplay-kiosk-palco { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+.gameplay-kiosk-palco:active { cursor: grabbing; }
+/* Crédito CC-BY no topo central: os cantos são do selo de FPS, do status e do botão de pausa do circuito. */
+.gameplay-creditos-rurais { position: absolute; z-index: 8; top: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; border-radius: 5px; color: #e0ddcf; background: #142019dd; font: 11px system-ui; }
+.gameplay-creditos-rurais:focus-visible { outline: 2px solid #f4d17d; }
+@media (max-width: 600px) { .gameplay-creditos-rurais { top: auto; bottom: 6px; left: auto; right: 6px; transform: none; } }
+.gameplay-kiosk-palco canvas { display: block; width: 100%; height: 100%; }
+.gameplay-kiosk .gameplay-desafio { position: absolute; inset: 0; pointer-events: none; }
+/* Selo de FPS (/gameplay?fps=1): canto superior esquerdo, sobre o teto da cabine, longe do painel e do mapa, sem pegar clique. */
+.gameplay-selo-fps { position: absolute; left: 10px; top: 10px; z-index: 6; display: flex; gap: 10px; padding: 4px 9px; border-radius: 8px; background: #000000a6; color: #d9f2e3; font: 600 12px/1.4 ui-monospace, monospace; pointer-events: none; }

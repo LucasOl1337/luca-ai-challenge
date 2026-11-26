@@ -1,0 +1,391 @@
+/* /stand: monitor do trator, visto a 2–3 m. Tokens --l-* de src/index.css. */
+@font-face { font-family: 'Stand Outfit'; src: url('/fonts/outfit-latin.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+
+.stand {
+  --stand-margem: 6%;
+  --stand-verde: #43d18a;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, rgba(10, 132, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(67, 209, 138, 0.10), transparent 70%),
+    var(--l-void, #090c11);
+  color: var(--l-text, rgba(255, 255, 255, 0.94));
+  font-family: 'Stand Outfit', 'Inter', system-ui, sans-serif;
+  cursor: none;
+  user-select: none;
+}
+
+.stand-carregando { position: fixed; inset: 0; display: grid; place-items: center; background: #090c11; color: rgba(255, 255, 255, 0.6); font: 600 3vmin system-ui, sans-serif; }
+
+/* Área segura: nada importante fora dela (a moldura cobre as bordas). */
+.stand-seguro {
+  position: absolute;
+  inset: var(--stand-margem);
+  display: flex;
+  flex-direction: column;
+}
+
+.stand[data-grade] .stand-seguro { outline: 0.3vmin dashed rgba(255, 159, 10, 0.9); outline-offset: 0; }
+.stand[data-grade]::after {
+  content: 'área segura ' attr(data-margem);
+  position: absolute; left: 50%; top: calc(var(--stand-margem) / 2); transform: translate(-50%, -50%);
+  font: 600 1.6vmin 'JetBrains Mono', monospace; color: rgba(255, 159, 10, 0.95);
+}
+
+.stand-selo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.9vmin 1.8vmin;
+  border-radius: 999px;
+  border: 0.25vmin solid rgba(100, 210, 255, 0.55);
+  background: rgba(10, 132, 255, 0.16);
+  font-size: 2.4vmin;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--l-navy-deep, #64d2ff);
+  z-index: 5;
+}
+
+.stand-avatar { display: block; width: 100%; height: 100%; }
+
+/* Atração: avatar médio, chamada grande, marca no rodapé. */
+.stand-atracao { flex: 1; display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); grid-template-rows: 1fr auto; align-items: center; gap: 2vmin 4vmin; min-height: 0; }
+/* Cabe na coluna: sem `max-width` o SVG (quase quadrado) estourava a coluna e saía cortado na borda esquerda. */
+.stand-avatar-atracao { height: auto; width: 100%; max-height: min(62vh, 100%); justify-self: end; animation: stand-flutua 4.5s ease-in-out infinite; }
+.stand-chamada-titulo { margin: 0; font-size: clamp(32px, 7.4vmin, 120px); line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.stand-chamada-titulo strong { color: #64d2ff; }
+.stand-chamada-sub { margin: 2.4vmin 0 0; font-size: clamp(18px, 3.4vmin, 52px); font-weight: 500; color: rgba(255, 255, 255, 0.72); text-wrap: balance; }
+.stand-marca { grid-column: 1 / -1; margin: 0; text-align: center; font-size: clamp(16px, 2.6vmin, 40px); font-weight: 600; color: rgba(255, 255, 255, 0.62); }
+.stand-marca-luca { color: #43d18a; font-weight: 800; letter-spacing: 0.04em; }
+/* Retrato (1080x1920): coruja em cima, chamada embaixo. */
+@media (max-aspect-ratio: 4 / 5) {
+  .stand-atracao { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; text-align: center; padding-bottom: 9vmin; }
+  .stand-avatar-atracao { justify-self: center; max-height: 46vh; }
+  .stand-chamada-titulo { font-size: clamp(32px, 5.2vmax, 110px); }
+}
+
+/* Conversa: avatar grande, indicador e legenda de até 2 linhas embaixo. */
+.stand-conversa { flex: 1; display: flex; flex-direction: column; align-items: center; min-height: 0; }
+.stand-avatar-conversa { flex: 1; min-height: 0; width: auto; max-width: 100%; }
+.stand-conversa-texto { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.6vmin; }
+.stand-legenda {
+  margin: 0; max-width: 32ch; min-height: 2.3em; text-align: center; text-wrap: balance;
+  font-size: clamp(26px, 5vmin, 84px); line-height: 1.15; font-weight: 700;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.stand-indicador { margin: 0; display: inline-flex; align-items: center; gap: 1.4vmin; padding: 0.8vmin 2.2vmin; border-radius: 999px; background: rgba(255, 255, 255, 0.06); font-size: clamp(16px, 2.8vmin, 44px); font-weight: 700; color: rgba(255, 255, 255, 0.8); }
+.stand-indicador-ponto { display: inline-flex; gap: 0.6vmin; }
+.stand-indicador-ponto i { width: 1.3vmin; height: 1.3vmin; border-radius: 50%; background: currentColor; opacity: 0.5; }
+.stand-indicador[data-voz='ouvindo'] { color: #64d2ff; }
+.stand-indicador[data-voz='ouvindo'] i { animation: stand-pulsa 1.1s ease-in-out infinite; }
+.stand-indicador[data-voz='pensando'] { color: #0a84ff; }
+.stand-indicador[data-voz='pensando'] i { animation: stand-pulsa 0.9s ease-in-out infinite; }
+.stand-indicador[data-voz='falando'] { color: #43d18a; }
+.stand-indicador[data-voz='falando'] i { opacity: 1; }
+.stand-indicador i:nth-child(2) { animation-delay: 0.15s !important; }
+.stand-indicador i:nth-child(3) { animation-delay: 0.3s !important; }
+
+/* Vídeo: tela cheia, avatar pequeno no canto superior esquerdo da área segura. */
+.stand-video { position: absolute; inset: 0; background: #000; }
+.stand-video-player { width: 100%; height: 100%; object-fit: contain; }
+.stand-video-avatar { position: absolute; top: var(--stand-margem); left: var(--stand-margem); width: 16vmin; height: 16vmin; border-radius: 50%; background: rgba(9, 12, 17, 0.78); border: 0.3vmin solid rgba(100, 210, 255, 0.6); padding: 0.6vmin; overflow: hidden; }
+.stand-video-titulo { position: absolute; left: var(--stand-margem); right: var(--stand-margem); bottom: var(--stand-margem); margin: 0; text-align: center; font-size: clamp(16px, 2.8vmin, 44px); font-weight: 700; text-shadow: 0 0.3vmin 1.2vmin rgba(0, 0, 0, 0.9); }
+.stand[data-tela='video'] .stand-seguro { pointer-events: none; }
+
+@keyframes stand-flutua { 50% { transform: translateY(-1.2vmin); } }
+@keyframes stand-pulsa { 50% { opacity: 1; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .stand-avatar-atracao, .stand-indicador i { animation: none !important; } }
+
+/* Aviso só para a equipe do stand: pequeno, apagado, no canto de baixo. */
+/* Canto de baixo à direita: o centro de baixo é da barra de modos. */
+.stand-aviso-equipe { position: absolute; right: 0; bottom: 0; margin: 0; text-align: right; font: 600 1.4vmin 'JetBrains Mono', monospace; color: rgba(255, 159, 10, 0.55); }
+.stand[data-tela='atracao'] { cursor: pointer; }
+
+/* ── Modo do stand: Vitrine, Simulação e camada de navegação (totem) ── */
+.stand-camada { pointer-events: none; z-index: 20; }
+.stand-camada > * { pointer-events: auto; }
+
+/* Barra de modos: permanente na borda de baixo da área segura (grill Totem interativo r1, Q6). */
+.stand-barra {
+  position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 1vmin);
+  display: flex; gap: 1vmin; padding: 0.8vmin; border-radius: 999px;
+  background: rgba(9, 12, 17, 0.72); border: 0.2vmin solid rgba(100, 210, 255, 0.28);
+  backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none; transition: opacity 0.35s, transform 0.35s;
+}
+.stand-barra[data-visivel] { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+/* Vitrine: os vídeos trazem legenda queimada embaixo; a barra desce do topo, logo abaixo do título. */
+.stand[data-modo='vitrine'] .stand-barra { bottom: auto; top: calc(max(16px, 2.6vmin) * 1.3 + 2.8vmin); transform: translate(-50%, -1vmin); }
+.stand[data-modo='vitrine'] .stand-barra[data-visivel] { transform: translate(-50%, 0); }
+.stand-barra button {
+  min-width: 14vmin; min-height: 6.4vmin; padding: 0 2.6vmin; border: 0; border-radius: 999px;
+  background: transparent; color: rgba(255, 255, 255, 0.78);
+  font: 700 clamp(14px, 2.4vmin, 36px) 'Stand Outfit', system-ui, sans-serif; cursor: pointer;
+}
+.stand-barra button[aria-pressed='true'] { background: rgba(10, 132, 255, 0.85); color: #fff; }
+
+/* Linha fixa da Escuta: no rodapé; na Vitrine sobe para baixo do título (a legenda queimada ocupa o rodapé). */
+.stand-linha-escuta {
+  position: absolute; left: 50%; bottom: calc(var(--stand-reserva-barra) - 1vmin); transform: translateX(-50%); margin: 0; white-space: nowrap;
+  padding: 0.5vmin 1.8vmin; border-radius: 999px; background: rgba(9, 12, 17, 0.6);
+  font: 500 clamp(12px, 1.8vmin, 28px) 'Stand Outfit', system-ui, sans-serif; color: rgba(255, 255, 255, 0.7);
+  pointer-events: none !important;
+}
+.stand[data-modo='vitrine'] .stand-linha-escuta { bottom: auto; top: calc(var(--stand-margem) + clamp(34px, 5.4vmin, 84px)); }
+
+.stand-aviso-saida {
+  position: absolute; left: 50%; top: 40%; transform: translateX(-50%); margin: 0; max-width: 90%;
+  padding: 2vmin 3.6vmin; border-radius: 2vmin; background: rgba(9, 12, 17, 0.88); border: 0.3vmin solid rgba(255, 159, 10, 0.7);
+  font: 700 clamp(18px, 3.4vmin, 54px) 'Stand Outfit', system-ui, sans-serif; text-align: center; text-wrap: balance;
+}
+
+/* Vitrine: vídeo em tela cheia; o título vai no topo porque os vídeos já trazem legenda queimada embaixo. */
+.stand-vitrine { position: absolute; inset: 0; background: #000; }
+.stand-vitrine-legenda {
+  position: absolute; left: 50%; top: var(--stand-margem); transform: translateX(-50%); max-width: 56%;
+  margin: 0; padding: 0.8vmin 2.4vmin; border-radius: 999px; background: rgba(9, 12, 17, 0.78);
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: clamp(16px, 2.6vmin, 44px); font-weight: 700;
+}
+.stand-vitrine-pausa {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0;
+  padding: 1.6vmin 3vmin; border-radius: 999px; background: rgba(9, 12, 17, 0.8);
+  font-size: clamp(18px, 3vmin, 48px); font-weight: 700;
+}
+.stand-vitrine-vazia { display: grid; place-items: center; color: rgba(255, 255, 255, 0.6); font-size: 3vmin; }
+
+/* Tela do app (Q3 b): o app de verdade, sem controles; só o que se lê de longe. */
+.stand-tela-app { position: absolute; inset: 0; }
+.stand-tela-lab .lab-scene { min-height: 0 !important; }
+.stand-tela-lab .lab-scene-overlay > :not(.lab-scene-active-event, .lab-scene-status, .lab-scene-attribution) { display: none; }
+.stand-tela-lab .lab-scene-status > span { display: none; }
+.stand-tela-lab .lab-scene-active-event {
+  position: absolute; left: 50%; bottom: calc(var(--stand-margem) + 2vmin); transform: translateX(-50%); max-width: 80%;
+  padding: 1.4vmin 3vmin; border-radius: 999px; background: rgba(160, 60, 20, 0.92); color: #fff;
+  font: 700 clamp(16px, 3vmin, 48px) 'Stand Outfit', system-ui, sans-serif; text-align: center;
+}
+.stand-tela-lab .lab-scene-status { left: var(--stand-margem); top: calc(var(--stand-margem) + 7vmin); font-size: clamp(14px, 2vmin, 32px); }
+.stand-tela-lab .lab-scene[data-site] .lab-scene-attribution, .stand-tela-lab .lab-scene .lab-scene-attribution { left: var(--stand-margem); right: var(--stand-margem); bottom: calc(var(--stand-margem) / 3); max-width: none; text-align: center; font-size: clamp(11px, 1.3vmin, 20px); color: rgba(255, 255, 255, 0.85); background: rgba(9, 12, 17, 0.7); }
+
+.stand-tela-trator {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vmin;
+  padding: calc(var(--stand-margem) + 9vmin) calc(var(--stand-margem) + 2vmin) var(--stand-margem);
+  background: radial-gradient(circle at 30% 50%, #12261d, #050a08 70%);
+}
+.stand-ao-vivo {
+  position: absolute; right: var(--stand-margem); top: var(--stand-margem); margin: 0; display: flex; align-items: center; gap: 1vmin;
+  padding: 0.8vmin 2vmin; border-radius: 999px; background: rgba(9, 12, 17, 0.78); font-size: clamp(14px, 2.2vmin, 36px); font-weight: 700; color: var(--stand-verde);
+}
+.stand-ao-vivo i { width: 1.4vmin; height: 1.4vmin; border-radius: 50%; background: var(--stand-verde); animation: stand-pulso 1.4s ease-in-out infinite; }
+@keyframes stand-pulso { 50% { opacity: 0.25; } }
+.stand-trator-figura { display: grid; place-items: center; }
+.stand-trator-figura svg { width: 34vmin; height: 34vmin; color: var(--stand-verde); stroke-width: 1.4; transition: transform 0.6s ease; }
+.stand-trator-leituras { margin: 0; display: grid; gap: 2.4vmin; }
+.stand-trator-leituras div { display: flex; justify-content: space-between; align-items: baseline; gap: 2vmin; border-bottom: 0.2vmin solid rgba(255, 255, 255, 0.12); padding-bottom: 1.2vmin; }
+.stand-trator-leituras dt { font-size: clamp(14px, 2.4vmin, 38px); color: rgba(255, 255, 255, 0.7); }
+.stand-trator-leituras dd { margin: 0; font: 700 clamp(22px, 5vmin, 80px) 'Stand Outfit', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.stand-trator-leituras small { font-size: 0.5em; margin-left: 0.6vmin; color: rgba(255, 255, 255, 0.6); }
+.stand-trator-alerta {
+  position: absolute; left: 50%; bottom: calc(var(--stand-margem) + 1vmin); transform: translateX(-50%); margin: 0;
+  padding: 1.4vmin 3vmin; border-radius: 999px; background: rgba(200, 70, 20, 0.92); font-size: clamp(16px, 3vmin, 48px); font-weight: 700;
+}
+.stand-tela-trator[data-alerta] .stand-trator-figura svg { color: #ff9f0a; }
+@media (orientation: portrait) {
+  .stand-tela-trator { grid-template-columns: 1fr; align-content: center; }
+  /* Em pé o título desce uma linha e pode usar a largura toda. */
+  .stand-vitrine-legenda { top: calc(var(--stand-margem) + 6vmin); max-width: 90%; }
+}
+.stand-aviso-mudo { right: var(--stand-margem); bottom: calc(var(--stand-margem) / 2); }
+/* Controle não reconhecido: mesmo canto, uma linha acima do aviso de som. */
+.stand-aviso-controle { pointer-events: none; bottom: 2.4vmin; }
+/* Stand sem login: o aviso da equipe fica no canto de cima, longe da barra e da legenda. */
+.stand-aviso-sem-login { pointer-events: none; top: 0; bottom: auto; }
+
+/* Simulação: o simulador do MAX ocupa o monitor inteiro. */
+.stand-simulacao { position: absolute; inset: 0; background: #07100c; cursor: default; }
+.stand-simulacao-carregando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 3.4vmin; color: rgba(255, 255, 255, 0.7); }
+.stand-simulacao .seguradora-simulator.is-kiosk { margin: 0; height: 100%; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+.stand-simulacao .is-kiosk .seguradora-simulator-workspace { display: block; height: 100%; min-height: 0; }
+.stand-simulacao .is-kiosk .seguradora-simulator-stage { height: 100%; min-height: 0; aspect-ratio: auto; border-radius: 0; }
+/* Cenários no meio da borda direita: embaixo ficam os botões de câmera e a barra de modos. */
+.stand-simulacao .is-kiosk .seguradora-fp-scenarios { bottom: auto; top: 50%; transform: translateY(-50%); }
+/* Webcam de sonolência na Simulação do Totem: o quadro do /gameplay?webcam=1 dentro da área segura (a moldura come as bordas). */
+.stand-simulacao .stand-webcam-simulacao { top: var(--stand-margem); right: var(--stand-margem); width: clamp(150px, 15vw, 240px); font-size: clamp(11px, 1.4vh, 14px); }
+/* Coruja (Lucas, 21/10): a pessoa se vê no canto inferior esquerdo; a coluna da direita é o "Experimente pedir". */
+.stand-seguro .stand-webcam-coruja { top: auto; right: auto; left: 0; bottom: var(--stand-reserva-barra); width: clamp(170px, 17vw, 300px); font-size: clamp(12px, 1.6vh, 16px); }
+.stand-webcam-coruja[data-presenca='rosto'] { border-color: #4fbf7a99; }
+.stand-webcam-coruja[data-presenca='rosto'] .gameplay-webcam-ponto { background: #4fbf7a; }
+/* Selo de câmera ligada: transparência para quem está na frente, sem disputar com a barra. */
+.stand-selo-camera {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 0.6vmin 1.4vmin; border-radius: 999px;
+  font-size: 1.5vmin; color: rgba(255, 255, 255, 0.62); background: rgba(4, 7, 11, 0.45); pointer-events: none;
+}
+.stand-selo-camera::first-letter { color: #e5483b; }
+/* No Site a página (ex.: /sonolencia) já mostra a câmera; o selo cobriria o vídeo dela. */
+.stand[data-modo='site'] .stand-selo-camera { display: none; }
+
+/* Site (Totem-Site Q6): a página ocupa a área segura; a coruja fica pequena no canto inferior direito. */
+.stand-site { position: absolute; inset: var(--stand-margem); display: grid; grid-template-columns: minmax(0, 1fr) 22vmin; gap: 1.6vmin; }
+.stand-site-pagina { min-width: 0; min-height: 0; border-radius: 1.4vmin; overflow: hidden; background: #04070b; border: 0.25vmin solid rgba(100, 210, 255, 0.25); }
+.stand-site-frame { display: block; width: 100%; height: 100%; border: 0; background: #04070b; }
+.stand-site-coruja { align-self: end; display: flex; flex-direction: column; align-items: center; gap: 1vmin; min-width: 0; }
+.stand-avatar-site { width: 100%; height: auto; max-height: 20vh; }
+.stand-site-coruja .stand-indicador { font-size: clamp(12px, 1.8vmin, 28px); }
+.stand-site-legenda { margin: 0; text-align: center; font-size: clamp(13px, 2vmin, 30px); line-height: 1.2; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.stand-site-selo { margin: 0; padding: 0.5vmin 1.2vmin; border-radius: 999px; border: 0.2vmin solid rgba(100, 210, 255, 0.55); background: rgba(10, 132, 255, 0.16); font-size: clamp(11px, 1.5vmin, 22px); font-weight: 700; color: #cfefff; }
+.stand-aviso-site { position: absolute; left: 0; bottom: 0; margin: 0; max-width: 60%; }
+
+/* Coruja: a barra de modos (Coruja · Vitrine · Simulação) acende na borda de baixo da área segura.
+   Legenda e marca ficam acima dela: antes a legenda da fala passava por trás das abas (print do Lucas, 21/10). */
+.stand { --stand-reserva-barra: 9.5vmin; }
+.stand[data-modo='coruja'] .stand-conversa,
+.stand[data-modo='coruja'] .stand-atracao { padding-bottom: var(--stand-reserva-barra); }
+
+/* Painel "Experimente pedir" (shared/stand/comandos-voz.ts): coluna à direita da coruja, abaixo do selo. */
+.stand-seguro[data-painel] { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 640px); grid-template-rows: minmax(0, 1fr); column-gap: 3vmin; }
+.stand-seguro[data-painel] > .stand-atracao,
+.stand-seguro[data-painel] > .stand-conversa { grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; }
+.stand-seguro[data-painel] .stand-chamada-titulo { font-size: clamp(30px, 6.4vmin, 110px); }
+.stand-comandos {
+  grid-column: 2; grid-row: 1; align-self: center; min-height: 0; max-height: calc(100% - 7vmin); margin-top: 7vmin;
+  display: flex; flex-direction: column; gap: 1.8vmin; padding: 2.4vmin 2.6vmin; overflow: hidden;
+  border-radius: 2.4vmin; border: 0.2vmin solid rgba(100, 210, 255, 0.3);
+  background: linear-gradient(180deg, rgba(10, 132, 255, 0.14), rgba(9, 12, 17, 0.6) 40%);
+}
+.stand-comandos-titulo { margin: 0; font-size: clamp(16px, 2.4vmin, 40px); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #64d2ff; }
+.stand-comandos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3vmin; }
+.stand-comando {
+  display: flex; flex-direction: column; gap: 0.3vmin; width: 100%; text-align: left; cursor: pointer;
+  padding: 0.6vmin 1vmin 0.6vmin 1.6vmin; border: 0; border-left: 0.5vmin solid rgba(10, 132, 255, 0.75); border-radius: 0 1.2vmin 1.2vmin 0;
+  background: transparent; color: inherit; font: inherit;
+}
+.stand-comando:hover, .stand-comando:focus-visible { background: rgba(10, 132, 255, 0.16); outline: none; }
+.stand-comando:active { background: rgba(10, 132, 255, 0.3); }
+.stand-comando[data-comando='simulacao'] { border-left-color: var(--stand-verde); }
+.stand-comando-exemplo { font-size: clamp(18px, 2.7vmin, 46px); font-weight: 700; line-height: 1.15; color: #fff; text-wrap: balance; }
+/* Paisagem: o aviso da equipe sobe pro canto de cima à esquerda (abaixo da dica do controle), fora do painel e da barra. */
+.stand-seguro[data-painel] > .stand-aviso-equipe { top: 5vmin; bottom: auto; left: 0; right: auto; text-align: left; }
+/* Paisagem: a barra de modos centra na coluna da coruja, sem invadir o painel. */
+.stand[data-modo='coruja'][data-painel] .stand-barra { left: calc((100% - clamp(300px, 31vw, 640px) - 3vmin) / 2); }
+.stand-comando-faz { font-size: clamp(14px, 1.9vmin, 32px); font-weight: 500; line-height: 1.2; color: rgba(255, 255, 255, 0.7); }
+/* Retrato (1080x1920): coruja em cima, painel embaixo em duas colunas, acima da barra de modos. */
+@media (max-aspect-ratio: 4 / 5) {
+  .stand-seguro[data-painel] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: 2.4vmin; }
+  .stand-seguro[data-painel] > .stand-atracao,
+  .stand-seguro[data-painel] > .stand-conversa { padding-bottom: 0; }
+  .stand-seguro[data-painel] .stand-avatar-atracao { max-height: 28vh; }
+  .stand-seguro[data-painel] > .stand-conversa { padding-top: 7vmin; }
+  .stand-seguro[data-painel] .stand-chamada-titulo { font-size: clamp(30px, 4.2vmax, 96px); }
+  .stand-comandos { grid-column: 1; grid-row: 2; align-self: end; margin: 0 0 var(--stand-reserva-barra); max-height: none; }
+  .stand[data-modo='coruja'][data-painel] .stand-barra { left: 50%; }
+  /* Barra permanente embaixo: aviso da equipe e webcam sobem para o topo, longe do painel. */
+  .stand-seguro[data-painel] > .stand-aviso-equipe { top: 0; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); text-align: center; }
+  .stand-seguro[data-painel] .stand-webcam-coruja { top: 0; bottom: auto; }
+  .stand-comandos-lista { grid-template-columns: 1fr 1fr; column-gap: 3vmin; row-gap: 1.8vmin; }
+}
+
+/* ── Menu fixo do Totem (shared/stand/catalogo.ts; grill Totem interativo r1) ── */
+.stand[data-modo='site'] .stand-site { bottom: calc(var(--stand-margem) + var(--stand-reserva-barra)); }
+.stand-barra button[data-atalho='menu'] { color: #fff; background: rgba(67, 209, 138, 0.22); border: 0.2vmin solid rgba(67, 209, 138, 0.6); }
+.stand-barra button[data-atalho='menu'][aria-pressed='true'] { background: var(--stand-verde); color: #06140c; }
+.stand-menu {
+  position: absolute; left: 50%; top: 0; bottom: var(--stand-reserva-barra); transform: translateX(-50%);
+  width: min(100%, 120vmin); display: flex; flex-direction: column; gap: 1.4vmin; padding: 2.4vmin 2.8vmin;
+  border-radius: 2.4vmin; border: 0.2vmin solid rgba(100, 210, 255, 0.35);
+  background: rgba(9, 12, 17, 0.94); backdrop-filter: blur(10px); color: #fff; z-index: 3;
+  font-family: 'Stand Outfit', system-ui, sans-serif;
+}
+.stand-menu-topo { display: flex; align-items: center; justify-content: space-between; gap: 2vmin; }
+.stand-menu-titulo { margin: 0; font-size: clamp(20px, 3.4vmin, 56px); font-weight: 800; }
+.stand-menu-voltar, .stand-menu-fechar {
+  min-height: 6.4vmin; padding: 0 2.4vmin; border-radius: 999px; border: 0.2vmin solid rgba(100, 210, 255, 0.45);
+  background: rgba(10, 132, 255, 0.16); color: #fff; font: 700 clamp(14px, 2.4vmin, 36px) 'Stand Outfit', system-ui, sans-serif; cursor: pointer;
+}
+.stand-menu-fechar { min-width: 6.4vmin; padding: 0; }
+.stand-menu-grupo { margin: 0; font-size: clamp(18px, 3vmin, 48px); font-weight: 800; color: #64d2ff; }
+.stand-menu-grupo span { font-weight: 500; color: rgba(255, 255, 255, 0.7); font-size: 0.7em; }
+.stand-menu-lista {
+  list-style: none; margin: 0; padding: 0 0.6vmin 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34vmin), 1fr));
+  gap: 1.2vmin; overflow-y: auto; min-height: 0; flex: 1 1 auto; align-content: start;
+}
+.stand-menu-item {
+  display: flex; flex-direction: column; gap: 0.4vmin; width: 100%; min-height: 8vmin; padding: 1.4vmin 1.8vmin; text-align: left; cursor: pointer;
+  border-radius: 1.6vmin; border: 0.2vmin solid rgba(100, 210, 255, 0.3); background: rgba(10, 132, 255, 0.1); color: #fff; font-family: inherit;
+}
+.stand-menu-item:active:not(:disabled) { background: rgba(10, 132, 255, 0.32); }
+.stand-menu-item:disabled { opacity: 0.55; cursor: not-allowed; }
+.stand-menu-item[data-fase='executando'] { border-color: #64d2ff; opacity: 1; }
+.stand-menu-item[data-fase='ok'] { border-color: var(--stand-verde); }
+.stand-menu-item[data-fase='falha'] { border-color: #ff9f0a; }
+.stand-menu-rotulo { font-size: clamp(16px, 2.6vmin, 42px); font-weight: 700; line-height: 1.15; }
+.stand-menu-detalhe { font-size: clamp(12px, 1.8vmin, 28px); color: rgba(255, 255, 255, 0.68); line-height: 1.2; }
+.stand-menu-status, .stand-status-acao {
+  margin: 0; padding: 1.2vmin 1.8vmin; border-radius: 1.4vmin; font: 700 clamp(14px, 2.2vmin, 34px) 'Stand Outfit', system-ui, sans-serif;
+  background: rgba(10, 132, 255, 0.18); border: 0.2vmin solid rgba(100, 210, 255, 0.45); color: #fff;
+}
+.stand-menu-status[data-fase='falha'], .stand-status-acao[data-fase='falha'] { background: rgba(255, 159, 10, 0.16); border-color: rgba(255, 159, 10, 0.7); }
+.stand-menu-status[data-fase='ok'], .stand-status-acao[data-fase='ok'] { background: rgba(67, 209, 138, 0.16); border-color: rgba(67, 209, 138, 0.7); }
+.stand-status-acao { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--stand-reserva-barra) + 4vmin); z-index: 3; max-width: min(90%, 110vmin); text-align: center; text-wrap: balance; }
+.stand-menu-texto { display: flex; gap: 1.2vmin; }
+.stand-menu-texto input {
+  flex: 1 1 auto; min-width: 0; min-height: 6.4vmin; padding: 0 1.8vmin; border-radius: 1.4vmin; border: 0.2vmin solid rgba(100, 210, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06); color: #fff; font: 500 clamp(14px, 2.2vmin, 34px) 'Stand Outfit', system-ui, sans-serif;
+}
+.stand-menu-texto button {
+  min-height: 6.4vmin; padding: 0 2.6vmin; border-radius: 1.4vmin; border: 0; background: rgba(10, 132, 255, 0.85); color: #fff;
+  font: 700 clamp(14px, 2.2vmin, 34px) 'Stand Outfit', system-ui, sans-serif; cursor: pointer;
+}
+.stand-menu-texto button:disabled, .stand-menu-texto input:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-aspect-ratio: 4 / 5) {
+  .stand-menu { width: 100%; }
+  .stand-menu-lista { grid-template-columns: 1fr 1fr; }
+}
+/* A webcam da coruja fica no canto esquerdo, logo acima da barra permanente: a assinatura
+   desvia dela para não ter o começo coberto ("LUCA-AI · demonstração"). */
+@media (min-aspect-ratio: 4 / 5) {
+  .stand[data-modo='coruja'] .stand-marca { padding-left: clamp(170px, 17vw, 300px); text-align: right; }
+}
+/* No modo Site o retorno fica na coluna da coruja (fora da página emoldurada). */
+.stand[data-modo='site'] .stand-status-acao { top: var(--stand-margem); bottom: auto; left: auto; right: var(--stand-margem); transform: none; box-sizing: border-box; width: 22vmin; max-width: none; font-size: clamp(12px, 1.7vmin, 26px); }
+
+/* Orientação antes de dirigir; navegação do Totem continua disponível. */
+.stand-guia-simulacao { position: absolute; inset: 17% 12%; display: flex; flex-direction: column; justify-content: center; gap: 2vmin; padding: 4vmin; border: 1px solid #64d2ff66; border-radius: 3vmin; background: #09131f; text-align: center; }
+.stand-guia-simulacao h1 { margin: 0; font-size: clamp(28px, 4vmin, 64px); }
+.stand-guia-simulacao p { margin: 0; font-size: clamp(18px, 2.4vmin, 34px); }
+.stand-guia-simulacao .gameplay-comandos { position: static; font-size: clamp(18px, 2.2vmin, 30px); padding: 2vmin; }
+.stand-guia-simulacao button, .stand-ajuda-simulacao { padding: 1.4vmin 2vmin; border: 1px solid #64d2ff; border-radius: 1.5vmin; background: #12364c; color: #fff; font: 700 clamp(16px, 2.2vmin, 32px) system-ui; cursor: pointer; }
+.stand-ajuda-simulacao { position: absolute; top: 23%; left: var(--stand-margem); z-index: 6; }
+/* Legenda com largura e altura para leitura; webcam do produto preservada. */
+.stand-site { grid-template-columns: minmax(0, 1fr) clamp(280px, 25vw, 560px); }
+.stand-site-coruja { align-self: stretch; justify-content: center; overflow: auto; padding: 1vmin; }
+.stand-site-legenda { display: block; overflow: visible; font-size: clamp(20px, 2.5vmin, 36px); line-height: 1.35; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .stand-site { grid-template-columns: minmax(0, 1fr) minmax(180px, 30%); }
+  .stand-site-legenda { font-size: 18px; }
+  .stand-guia-simulacao { inset: 18% 5%; padding: 2vmin; overflow: auto; }
+}
+
+.stand-vitrine-som { position:absolute; bottom:24px; right:24px; z-index:12; padding:12px 18px; border:1px solid #b7d7e9; border-radius:10px; color:#fff; background:#102a3deb; font:600 15px system-ui; cursor:pointer; }
+.stand-vitrine-som:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+
+.stand-vitrine-controle { position:absolute; bottom:24px; left:24px; z-index:12; padding:12px 18px; border:1px solid #b7d7e9; border-radius:10px; color:#fff; background:#102a3deb; font:600 15px system-ui; cursor:pointer; }
+
+/* Palco (24/10): só a coruja, em tela inteira, sem moldura de texto. Entra por AFK, botão ou F. */
+.stand[data-palco] { background: radial-gradient(ellipse 60% 70% at 50% 46%, rgba(10, 132, 255, 0.13), transparent 72%), var(--l-void, #090c11); }
+.stand-palco { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; animation: stand-palco-entra 1.2s ease-out both; }
+.stand-avatar-palco { width: auto; height: min(96vh, 140vw); max-width: 100%; aspect-ratio: 1204 / 1104; animation: stand-flutua 6s ease-in-out infinite; }
+@keyframes stand-palco-entra { from { opacity: 0; transform: scale(0.96); } }
+/* Coruja 3D: o canvas ocupa de 7,5% a 92,5% da caixa (CAIXA_A, x -90..1114); asa ou ombro que passam
+   da borda saíam cortados em linha reta. Grande no palco, o corte aparece: esmaece as laterais do canvas. */
+.stand-avatar-palco[data-variante='coruja-3d'] {
+  -webkit-mask-image: linear-gradient(90deg, transparent 9%, #000 22%, #000 78%, transparent 91%);
+  mask-image: linear-gradient(90deg, transparent 9%, #000 22%, #000 78%, transparent 91%);
+}
+/* Botão "Tela cheia" da barra: discreto, mais apagado que os modos. */
+.stand-barra button[data-atalho='palco'] { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .stand-palco, .stand-avatar-palco { animation: none !important; } }

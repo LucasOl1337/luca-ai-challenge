@@ -1,0 +1,64 @@
+.seguradora-fleet { display: grid; min-width: 0; gap: 24px; color: var(--l-text); }
+.seguradora-fleet :where(h2, h3, h4, p, figure) { margin: 0; }
+.seguradora-fleet h2 { margin-top: 8px; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance; }
+.seguradora-fleet h3 { display: flex; align-items: center; gap: 9px; font-size: 20px; line-height: 1.3; }
+.seguradora-fleet h4 { margin-bottom: 10px; font-size: 15px; }
+.seguradora-fleet p { margin-top: 10px; color: var(--l-text-soft); font-size: 14px; line-height: 1.6; }
+.seguradora-fleet small { display: block; margin-top: 7px; color: var(--l-text-mute); font-size: 12px; line-height: 1.55; }
+.seguradora-fleet button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--l-border); border-radius: 12px; background: var(--l-gold-soft); color: var(--l-gold-bright); font-size: 13px; font-weight: 600; line-height: 1.4; text-align: left; }
+.seguradora-fleet button svg { flex-shrink: 0; }
+.seguradora-fleet button:hover { background: var(--l-surface-hi); }
+.seguradora-fleet button:disabled { opacity: 0.55; cursor: wait; }
+.seguradora-fleet :where(button, summary, [tabindex]):focus-visible { outline: 2px solid var(--l-gold-bright); outline-offset: 3px; }
+.seguradora-fleet-heading { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+.seguradora-fleet-heading > div { max-width: 720px; }
+.seguradora-fleet-heading button { flex-shrink: 0; }
+.seguradora-fleet-kicker { color: var(--l-gold-bright); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.seguradora-fleet-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--l-border); border-radius: 20px; overflow: hidden; background: var(--l-surface); }
+.seguradora-fleet-now > div { min-width: 0; padding: 24px; }
+.seguradora-fleet-now > div + div { border-left: 1px solid var(--l-border); }
+.seguradora-fleet-now strong { display: block; margin-top: 14px; color: var(--l-gold-bright); }
+.seguradora-fleet-now button { margin-top: 16px; }
+.seguradora-fleet-recorded, .seguradora-fleet-demo { min-width: 0; padding: 26px; border: 1px solid var(--l-border); border-radius: 20px; background: var(--l-surface); }
+.seguradora-fleet-origin { margin-top: 24px; }
+.seguradora-fleet-table-wrap { width: 100%; overflow-x: auto; margin: 16px 0; border: 1px solid var(--l-border); border-radius: 12px; }
+.seguradora-fleet table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 12px; text-align: left; }
+.seguradora-fleet th, .seguradora-fleet td { padding: 14px 12px; border-bottom: 1px solid var(--l-border); vertical-align: top; }
+.seguradora-fleet thead { color: var(--l-text-soft); background: var(--l-gold-soft); }
+.seguradora-fleet td small, .seguradora-fleet th small { font-size: 11px; font-weight: 400; }
+.seguradora-fleet .seguradora-fleet-note { color: var(--l-text-mute); font-size: 12px; }
+.seguradora-fleet details { min-width: 0; margin-top: 14px; }
+.seguradora-fleet summary { padding: 12px 0; cursor: pointer; color: var(--l-text-soft); font-size: 13px; overflow-wrap: anywhere; }
+.seguradora-fleet li { margin: 10px 0; color: var(--l-text-mute); font-size: 12px; line-height: 1.5; }
+.seguradora-fleet-episode { padding: 0 14px 10px; border: 1px solid var(--l-border); border-radius: 12px; }
+.seguradora-fleet-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.seguradora-fleet-frames img { display: block; width: 100%; border-radius: 8px; }
+.seguradora-fleet-frames figcaption { color: var(--l-text-mute); font-size: 11px; margin-top: 6px; }
+.seguradora-fleet-badge { display: inline-block; margin-bottom: 14px; padding: 8px 12px; border-radius: 8px; background: var(--l-gold-soft); color: var(--l-gold-bright); font-size: 12px; font-weight: 700; }
+.seguradora-fleet-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 26px 0 12px; }
+.seguradora-fleet-charts > article { min-width: 0; padding: 18px; border-radius: 14px; border: 1px solid var(--l-border); }
+.seguradora-fleet-chart { height: 290px; width: 100%; min-width: 0; font-size: 11px; }
+.seguradora-fleet-charts article > p { font-size: 11px; }
+.seguradora-fleet-demo-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.seguradora-fleet-demo-events article { min-width: 0; padding: 16px; border: 1px solid var(--l-border); border-radius: 12px; }
+.seguradora-fleet-demo-events strong { font-size: 13px; }
+.seguradora-fleet-demo-events p { font-size: 12px; }
+.seguradora-fleet-demo-events button { margin-top: 14px; width: 100%; }
+.seguradora-fleet-decision { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 26px; border: 1px solid var(--l-border); border-radius: 20px; background: var(--l-gold-soft); }
+.seguradora-fleet-decision > div { flex: 1 1 380px; }
+.seguradora-fleet-decision > button { max-width: 100%; color: white; background: var(--l-navy); }
+.seguradora-fleet-decision > p[role='alert'] { flex-basis: 100%; color: var(--l-error); }
+@media (max-width: 1000px) {
+  .seguradora-fleet-charts, .seguradora-fleet-now { grid-template-columns: 1fr; }
+  .seguradora-fleet-now > div + div { border-left: 0; border-top: 1px solid var(--l-border); }
+  .seguradora-fleet-demo-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .seguradora-fleet-heading { flex-direction: column; }
+  .seguradora-fleet-recorded, .seguradora-fleet-demo, .seguradora-fleet-decision, .seguradora-fleet-now > div { padding: 18px; }
+  .seguradora-fleet-charts > article { padding: 12px 6px; }
+  .seguradora-fleet-charts h4, .seguradora-fleet-charts small { padding-inline: 6px; }
+  .seguradora-fleet-demo-events { grid-template-columns: 1fr; }
+  .seguradora-fleet-badge { font-size: 11px; }
+  .seguradora-fleet-decision > button { width: 100%; }
+}

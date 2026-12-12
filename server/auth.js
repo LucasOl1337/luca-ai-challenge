@@ -48,11 +48,39 @@ function sendAuthError(res, error) {
   res.status(500).json({ ok: false, error: 'auth_internal_error' });
 }
 
-export function createAuthService({ rootDir = process.cwd(), dataPath = '', adminEmails = [], internalToken = '', workspaceCounter = null } = {}) {
+const PUBLIC_EDGE_HEADERS = ['cf-ray', 'cf-connecting-ip', 'cf-visitor', 'true-client-ip'];
+
+function isLoopbackSocket(req) {
+  const remoteAddress = String(req?.socket?.remoteAddress || '');
+  return remoteAddress === '127.0.0.1' || remoteAddress === '::1' || remoteAddress === '::ffff:127.0.0.1';
+}
+
+function hasPublicEdgeHeaders(req) {
+  const headers = req?.headers || {};
+  return PUBLIC_EDGE_HEADERS.some((header) => Boolean(String(headers[header] || '').trim()));
+}
+
+export function createAuthService({
+  rootDir = process.cwd(),
+  dataPath = '',
+  adminEmails = [],
+  internalToken = '',
+  workspaceCounter = null,
+  allowPublicRegister = true,
+  tailnetPersonalMode = false,
+  tailnetAllowedLogins = [],
+} = {}) {
   const stateDirectory = process.env.LUCA_DATA_DIR || path.resolve(rootDir, '.luca');
   const store = new AuthStore(dataPath || path.resolve(stateDirectory, 'auth.json'), { adminEmails });
   store.ensureAdminEmails(adminEmails);
   const authAttempts = new Map();
+  const allowedTailnetLogins = new Set(
+    (Array.isArray(tailnetAllowedLogins) ? tailnetAllowedLogins : [])
+      .map((login) => String(login || '').trim().toLowerCase())
+      .filter(Boolean),
+  );
+  const isTailnetPersonal = Boolean(tailnetPersonalMode);
+  const publicRegisterEnabled = Boolean(allowPublicRegister) && !isTailnetPersonal;
 
   function protectAuthAttempt(req, res, next) {
     if (!sameOriginRequest(req)) {
@@ -84,6 +112,48 @@ export function createAuthService({ rootDir = process.cwd(), dataPath = '', admi
     return store.resolveSession(tokenFromRequest(req), options);
   }
 
+  function resolveTailnetPersonalAuth(req) {
+    if (!allowedTailnetLogins.size) {
+      return { ok: false, status: 503, error: 'tailnet_allowlist_not_configured' };
+    }
+    if (!isLoopbackSocket(req) || hasPublicEdgeHeaders(req)) {
+      return { ok: false, status: 403, error: 'tailnet_access_required' };
+    }
+    const rawLogin = String(req.headers?.['tailscale-user-login'] || '').trim().toLowerCase();
+    if (!rawLogin || !allowedTailnetLogins.has(rawLogin)) {
+      return { ok: false, status: 403, error: 'tailnet_access_required' };
+    }
+    try {
+      const displayName = String(req.headers?.['tailscale-user-name'] || '').trim();
+      const user = store.ensureTailnetUser({ login: rawLogin, name: displayName });
+      return {
+        ok: true,
+        session: {
+          sessionId: `tailnet:${rawLogin}`,
+          user,
+          impersonation: null,
+          authMethod: 'tailnet',
+        },
+      };
+    } catch (error) {
+      if (error instanceof AuthError) {
+        return { ok: false, status: error.status, error: error.code };
+      }
+      return { ok: false, status: 403, error: 'tailnet_access_required' };
+    }
+  }
+
+  function resolveRequestAuth(req, options) {
+    if (isTailnetPersonal) {
+      return resolveTailnetPersonalAuth(req);
+    }
+    const session = sessionFromRequest(req, options);
+    if (!session) {
+      return { ok: false, status: 401, error: 'authentication_required' };
+    }
+    return { ok: true, session };
+  }
+
   function workspaceCount() {
     try {
       if (typeof workspaceCounter === 'function') return Number(workspaceCounter() || 0);
@@ -96,6 +166,20 @@ export function createAuthService({ rootDir = process.cwd(), dataPath = '', admi
   function registerRoutes(app) {
     app.get('/api/auth/session', (req, res) => {
       store.syncAdminRoles({ persist: true });
+      if (isTailnetPersonal) {
+        const resolved = resolveTailnetPersonalAuth(req);
+        if (!resolved.ok) {
+          res.status(resolved.status).json({ ok: false, error: resolved.error });
+          return;
+        }
+        res.json({
+          ok: true,
+          user: resolved.session.user,
+          impersonation: null,
+          authMethod: 'tailnet',
+        });
+        return;
+      }
       const session = sessionFromRequest(req, { touch: true });
       res.json({
         ok: true,
@@ -105,6 +189,14 @@ export function createAuthService({ rootDir = process.cwd(), dataPath = '', admi
     });
 
     app.post('/api/auth/register', protectAuthAttempt, (req, res) => {
+      if (isTailnetPersonal) {
+        res.status(403).json({ ok: false, error: 'tailnet_access_required' });
+        return;
+      }
+      if (!publicRegisterEnabled) {
+        res.status(403).json({ ok: false, error: 'registration_disabled' });
+        return;
+      }
       try {
         const result = store.register({
           name: req.body?.name,
@@ -121,6 +213,10 @@ export function createAuthService({ rootDir = process.cwd(), dataPath = '', admi
     });
 
     app.post('/api/auth/login', protectAuthAttempt, (req, res) => {
+      if (isTailnetPersonal) {
+        res.status(403).json({ ok: false, error: 'tailnet_access_required' });
+        return;
+      }
       try {
         const result = store.login({
           email: req.body?.email,
@@ -164,10 +260,10 @@ export function createAuthService({ rootDir = process.cwd(), dataPath = '', admi
   }
 
   function requireUser(req, res, next) {
-    const remoteAddress = String(req.socket.remoteAddress || '');
     const internalRequest = internalToken
       && req.headers['x-luca-internal-auth'] === internalToken
-      && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(remoteAddress);
+      && isLoopbackSocket(req)
+      && !hasPublicEdgeHeaders(req);
     if (internalRequest) {
       req.auth = { user: { id: 'system', name: 'LUCA Runtime', email: '', role: 'admin', status: 'active' } };
       next();
@@ -177,14 +273,14 @@ export function createAuthService({ rootDir = process.cwd(), dataPath = '', admi
       res.status(403).json({ ok: false, error: 'invalid_origin' });
       return;
     }
-    const session = sessionFromRequest(req, { touch: true });
-    if (!session) {
-      res.status(401).json({ ok: false, error: 'authentication_required' });
+    const resolved = resolveRequestAuth(req, { touch: true });
+    if (!resolved.ok) {
+      res.status(resolved.status).json({ ok: false, error: resolved.error });
       return;
     }
-    req.auth = session;
+    req.auth = resolved.session;
     res.once('finish', () => {
-      store.recordUsage(session.user.id, {
+      store.recordUsage(resolved.session.user.id, {
         method: req.method,
         path: req.originalUrl,
         statusCode: res.statusCode,
@@ -423,5 +519,13 @@ export function createAuthService({ rootDir = process.cwd(), dataPath = '', admi
     });
   }
 
-  return { registerRoutes, registerAdminRoutes, requireUser, requireAdmin, sessionFromRequest, store };
+  return {
+    registerRoutes,
+    registerAdminRoutes,
+    requireUser,
+    requireAdmin,
+    sessionFromRequest,
+    resolveRequestAuth,
+    store,
+  };
 }

@@ -29,6 +29,7 @@ import { normalizeSupervisorFinalReport } from '../../shared/supervisor-final-re
 import { runOperationalPreflight } from '../../shared/preflight.js';
 import { RELEASE_VERSION } from '../../shared/release-version.js';
 import { formatBrazilTime } from '../../shared/time.js';
+import { authorizeWorkerApiRequest, corsHeadersForRequest } from './auth.js';
 
 const AGENTS = [
   { id: 'maestro', role: 'router', name: 'Maestro', status: 'ready', lines: ['cloud: pronto para rotear missao real'] },
@@ -39,10 +40,9 @@ const AGENTS = [
   { id: 'designer', role: 'designer', name: 'Designer', status: 'ready', lines: ['cloud: designer pronto'] },
 ];
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+const BASE_SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
 };
 
 const MISSION_LOCK_TIMEOUT_MS = 20 * 60 * 1000;
@@ -78,10 +78,15 @@ function runtimeAgents(model = runtimeModel()) {
   ));
 }
 
-function json(data, status = 200) {
+function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: {
+      ...BASE_SECURITY_HEADERS,
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...extraHeaders,
+    },
   });
 }
 
@@ -2295,18 +2300,31 @@ async function runCloudPreflight(env) {
 }
 
 async function handleApi(request, env, pathname, ctx) {
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  if (pathname === '/api/health') {
+  const corsHeaders = corsHeadersForRequest(request, env);
+  const reply = (data, status = 200, extra = {}) => json(data, status, { ...corsHeaders, ...extra });
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: { ...BASE_SECURITY_HEADERS, ...corsHeaders } });
+  }
+  if (pathname === '/api/health' && request.method === 'GET') {
     // WORKER_HEALTH_VERSION_V1: package version via shared/release-version.js (sync lock)
     const modelSelector = runtimeModelSelector(env);
-    return json({ ok: true, service: 'luca-ai-cloud', version: RELEASE_VERSION, model: modelSelector.model, modelSelector, hasGlmKey: Boolean(env.GLM_API_KEY) });
+    return reply({ ok: true, service: 'luca-ai-cloud', version: RELEASE_VERSION, model: modelSelector.model, modelSelector });
+  }
+  const auth = await authorizeWorkerApiRequest(request, env);
+  if (!auth.ok) {
+    return reply(
+      { ok: false, error: auth.error },
+      auth.status,
+      auth.status === 401 ? { 'WWW-Authenticate': 'Bearer' } : {},
+    );
   }
   if (pathname === '/api/state' && request.method === 'GET') {
     const runtime = runtimeStub(env);
     try {
-      return json(runtime ? await runtime.getState() : rememberRuntimeState(baseState({}, env), env));
+      return reply(runtime ? await runtime.getState() : rememberRuntimeState(baseState({}, env), env));
     } catch (error) {
-      return json(runtimeDegradedState(env, error));
+      return reply(runtimeDegradedState(env, error));
     }
   }
   if (pathname === '/api/governance' && request.method === 'GET') {
@@ -2459,9 +2477,21 @@ async function handleApi(request, env, pathname, ctx) {
 }
 
 export default {
-  fetch(request, env, ctx) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/')) return handleApi(request, env, url.pathname, ctx);
+    if (url.pathname.startsWith('/api/')) {
+      const response = await handleApi(request, env, url.pathname, ctx);
+      const corsHeaders = corsHeadersForRequest(request, env);
+      const merged = new Headers(response.headers);
+      for (const [key, value] of Object.entries(corsHeaders)) {
+        if (!merged.has(key)) merged.set(key, value);
+      }
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: merged,
+      });
+    }
     return env.ASSETS.fetch(request);
   },
 };

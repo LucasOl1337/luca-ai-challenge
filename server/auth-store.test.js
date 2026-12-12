@@ -5,20 +5,28 @@ import path from 'node:path';
 import test from 'node:test';
 import { AuthError, AuthStore } from './auth-store.js';
 
-function temporaryStore() {
+function temporaryStore(options = {}) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'luca-auth-'));
-  return { store: new AuthStore(path.join(directory, 'auth.json')), directory };
+  return { store: new AuthStore(path.join(directory, 'auth.json'), options), directory };
 }
 
-test('primeira conta vira admin, cria sessão e persiste apenas hash da senha', () => {
+test('sem allowlist de admin, primeira conta nasce como usuario comum (sem elevacao automatica)', () => {
   const { store, directory } = temporaryStore();
-  const result = store.register({ name: 'Lucas', email: 'Lucas@Example.com', password: 'senha-forte-123' });
-  assert.equal(result.user.email, 'lucas@example.com');
-  assert.equal(result.user.role, 'admin');
+  const result = store.register({ name: 'Usuario', email: 'Usuario@Example.com', password: 'senha-forte-123' });
+  assert.equal(result.user.email, 'usuario@example.com');
+  assert.equal(result.user.role, 'user');
   assert.ok(result.token);
   assert.equal(store.resolveSession(result.token)?.user.id, result.user.id);
   const raw = fs.readFileSync(path.join(directory, 'auth.json'), 'utf8');
   assert.doesNotMatch(raw, /senha-forte-123/);
+});
+
+test('somente email explicitamente autorizado em adminEmails recebe papel admin', () => {
+  const { store } = temporaryStore({ adminEmails: ['admin@example.com'] });
+  const first = store.register({ name: 'Comum', email: 'comum@example.com', password: 'senha-forte-123' });
+  const admin = store.register({ name: 'Admin', email: 'admin@example.com', password: 'senha-forte-456' });
+  assert.equal(first.user.role, 'user');
+  assert.equal(admin.user.role, 'admin');
 });
 
 test('contas seguintes são usuários e login incrementa tracking', () => {
@@ -116,20 +124,34 @@ test('allowlist de admin impede que outra primeira conta capture o papel', () =>
 test('allowlist promove conta existente no syncAdminRoles sem demover admins', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'luca-auth-'));
   const pathAuth = path.join(directory, 'auth.json');
-  const store = new AuthStore(pathAuth);
+  const store = new AuthStore(pathAuth, { adminEmails: ['first@example.com'] });
   const first = store.register({ email: 'first@example.com', password: 'senha-forte-123' });
-  const later = store.register({ email: 'admin@example.test', password: 'senha-forte-456' });
+  const later = store.register({ email: 'second-admin@example.com', password: 'senha-forte-456' });
   assert.equal(first.user.role, 'admin');
   assert.equal(later.user.role, 'user');
 
-  const promoted = new AuthStore(pathAuth, { adminEmails: ['admin@example.test'] });
+  const promoted = new AuthStore(pathAuth, { adminEmails: ['second-admin@example.com'] });
   const users = promoted.listUsers();
-  assert.equal(users.find((user) => user.email === 'admin@example.test')?.role, 'admin');
+  assert.equal(users.find((user) => user.email === 'second-admin@example.com')?.role, 'admin');
   assert.equal(users.find((user) => user.email === 'first@example.com')?.role, 'admin');
 });
 
+test('ensureTailnetUser cria conta sem senha web e sem elevacao automatica', () => {
+  const { store, directory } = temporaryStore({ adminEmails: ['owner@tailnet.test'] });
+  try {
+    const member = store.ensureTailnetUser({ login: 'member@tailnet.test', name: 'Membro' });
+    const owner = store.ensureTailnetUser({ login: 'owner@tailnet.test', name: 'Titular' });
+    assert.equal(member.role, 'user');
+    assert.equal(owner.role, 'admin');
+    assert.throws(() => store.login({ email: 'owner@tailnet.test', password: '' }), /invalid_credentials/);
+    assert.throws(() => store.login({ email: 'owner@tailnet.test', password: 'qualquer-senha' }), /invalid_credentials/);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('admin impersona conta e volta sem senha', () => {
-  const { store, directory } = temporaryStore();
+  const { store, directory } = temporaryStore({ adminEmails: ['admin@example.com'] });
   try {
     const admin = store.register({ email: 'admin@example.com', password: 'senha-forte-123', name: 'Admin' });
     const user = store.register({ email: 'user@example.com', password: 'senha-forte-456', name: 'Cliente' });
@@ -164,7 +186,7 @@ test('admin impersona conta e volta sem senha', () => {
 });
 
 test('impersonate recusa self e conta inexistente', () => {
-  const { store, directory } = temporaryStore();
+  const { store, directory } = temporaryStore({ adminEmails: ['admin@example.com'] });
   try {
     const admin = store.register({ email: 'admin@example.com', password: 'senha-forte-123' });
     assert.throws(

@@ -311,12 +311,23 @@ const adminEmails = String(process.env.LUCA_ADMIN_EMAILS ?? '')
   .split(',')
   .map((email) => email.trim().toLowerCase())
   .filter(Boolean);
+const tailnetPersonalMode = String(process.env.LUCA_TAILNET_PERSONAL_MODE ?? '').trim() === '1'
+  || String(process.env.LUCA_TAILNET_PERSONAL_MODE ?? '').trim().toLowerCase() === 'true';
+const tailnetAllowedLogins = String(process.env.LUCA_TAILNET_ALLOWED_LOGINS ?? '')
+  .split(',')
+  .map((login) => login.trim().toLowerCase())
+  .filter(Boolean);
+const allowPublicRegister = String(process.env.LUCA_PUBLIC_REGISTER ?? '').trim() !== '0'
+  && String(process.env.LUCA_PUBLIC_REGISTER ?? '').trim().toLowerCase() !== 'false';
 const internalAuthToken = crypto.randomBytes(32).toString('hex');
 const authService = createAuthService({
   adminEmails,
   internalToken: internalAuthToken,
   dataPath: process.env.LUCA_AUTH_DATA_PATH,
   workspaceCounter: () => listWorkspaceUserIds().length,
+  allowPublicRegister,
+  tailnetPersonalMode,
+  tailnetAllowedLogins,
 });
 
 app.use('/api', rateLimitApi);
@@ -408,12 +419,12 @@ const wss = new WebSocketServer({
   // O cliente só manda o retrato do gameplay (≤2 KB); frame maior derruba a conexão antes do parse.
   maxPayload: RETRATO_MAX_BYTES * 2,
   verifyClient(info, done) {
-    const session = authService.sessionFromRequest(info.req, { touch: true });
-    if (!session) {
-      done(false, 401, 'Authentication required');
+    const resolved = authService.resolveRequestAuth(info.req, { touch: true });
+    if (!resolved.ok) {
+      done(false, resolved.status, resolved.error === 'tailnet_access_required' ? 'Tailnet access required' : 'Authentication required');
       return;
     }
-    info.req.auth = session;
+    info.req.auth = resolved.session;
     // O uso (websocketCount + gravação do auth-store) só conta depois do teto,
     // na 'connection': recusa 1013 em laço não escreve em disco.
     done(true);
@@ -4295,7 +4306,7 @@ app.post('/api/mission/reset', (_req, res) => {
   res.json(buildOkStateResponse(publicStateSnapshot()));
 });
 
-app.post('/api/supervisor/start', async (_req, res) => {
+app.post('/api/supervisor/start', authService.requireAdmin, async (_req, res) => {
   setSupervisorMode('running');
   addHeartbeat('supervisor', 'running', 'supervisor ligado');
   if (!supervisorTimer) {
@@ -4308,7 +4319,7 @@ app.post('/api/supervisor/start', async (_req, res) => {
   res.json(buildOkStateResponse(publicStateSnapshot()));
 });
 
-app.post('/api/supervisor/pause', (_req, res) => {
+app.post('/api/supervisor/pause', authService.requireAdmin, (_req, res) => {
   setSupervisorMode('standby');
   addHeartbeat('supervisor', 'paused', 'supervisor pausado');
   if (supervisorTimer) {
@@ -4372,13 +4383,13 @@ app.post('/api/agent/run', async (req, res) => {
   res.json({ ok: true });
 });
 
-app.post('/api/heartbeat/start', (_req, res) => {
+app.post('/api/heartbeat/start', authService.requireAdmin, (_req, res) => {
   startHeartbeatMonitor();
   emitState();
   res.json(buildOkStateResponse(publicStateSnapshot()));
 });
 
-app.post('/api/heartbeat/pause', (_req, res) => {
+app.post('/api/heartbeat/pause', authService.requireAdmin, (_req, res) => {
   stopHeartbeatMonitor();
   emitState();
   res.json(buildOkStateResponse(publicStateSnapshot()));

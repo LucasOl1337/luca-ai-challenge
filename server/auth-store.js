@@ -290,12 +290,12 @@ export class AuthStore {
 
     const timestamp = nowIso();
     const salt = crypto.randomBytes(16).toString('hex');
-    const isFirstAccount = this.data.users.length === 0;
     const user = {
       id: crypto.randomUUID(),
       name: normalizedName,
       email: normalizedEmail,
-      role: (isFirstAccount && this.adminEmails.size === 0) || this.adminEmails.has(normalizedEmail) ? 'admin' : 'user',
+      // Only emails explicitly listed in adminEmails receive the admin role.
+      role: this.adminEmails.has(normalizedEmail) ? 'admin' : 'user',
       status: 'active',
       passwordSalt: salt,
       passwordHash: passwordHash(password, salt),
@@ -322,7 +322,9 @@ export class AuthStore {
   login({ email, password, ip = '', userAgent = '' }) {
     const normalizedEmail = normalizeEmail(email);
     const user = this.data.users.find((candidate) => candidate.email === normalizedEmail);
-    if (!user || typeof password !== 'string') throw new AuthError('invalid_credentials', 401);
+    if (!user || typeof password !== 'string' || !user.passwordHash || !user.passwordSalt) {
+      throw new AuthError('invalid_credentials', 401);
+    }
     const candidateHash = passwordHash(password, user.passwordSalt);
     if (!safeEqualHex(candidateHash, user.passwordHash)) throw new AuthError('invalid_credentials', 401);
     if (user.status !== 'active') throw new AuthError('account_disabled', 403);
@@ -334,6 +336,54 @@ export class AuthStore {
     const session = this.#createSession(user, { ip, userAgent, persist: false });
     this.#persist();
     return { user: publicUser(user), ...session };
+  }
+
+  ensureTailnetUser({ login, name = '' }) {
+    const normalizedEmail = normalizeEmail(login);
+    if (!validEmail(normalizedEmail)) throw new AuthError('invalid_tailnet_login', 403);
+    const normalizedName = String(name ?? '').trim().slice(0, 80) || normalizedEmail.split('@')[0];
+    const timestamp = nowIso();
+    let user = this.data.users.find((candidate) => candidate.email === normalizedEmail);
+    if (user) {
+      if (user.status !== 'active') throw new AuthError('account_disabled', 403);
+      let changed = false;
+      if (this.adminEmails.has(normalizedEmail) && user.role !== 'admin') {
+        user.role = 'admin';
+        changed = true;
+      }
+      if (!user.lastSeenAt || (Date.now() - Date.parse(user.lastSeenAt)) >= TOUCH_INTERVAL_MS) {
+        user.lastSeenAt = timestamp;
+        changed = true;
+      }
+      if (changed) this.#persist();
+      return publicUser(user);
+    }
+    user = {
+      id: crypto.randomUUID(),
+      name: normalizedName,
+      email: normalizedEmail,
+      role: this.adminEmails.has(normalizedEmail) ? 'admin' : 'user',
+      status: 'active',
+      passwordSalt: '',
+      passwordHash: '',
+      authProvider: 'tailnet',
+      createdAt: timestamp,
+      lastLoginAt: timestamp,
+      lastSeenAt: timestamp,
+      loginCount: 1,
+      usage: {
+        promptCount: 0,
+        requestCount: 0,
+        actionCount: 0,
+        runCount: 0,
+        errorCount: 0,
+        websocketCount: 0,
+        lastRequestAt: '',
+      },
+    };
+    this.data.users.push(user);
+    this.#persist();
+    return publicUser(user);
   }
 
   #createSession(user, { ip, userAgent, persist = true, actorAdminId = '' } = {}) {
